@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-charcoal: #17191c;
+  --bg-graphite: #22252a;
+  --dark-glass: rgba(255, 255, 255, 0.04);
+  --moonlight-silver: #c8cdd4;
+  --platinum-silver: #e5e7eb;
+  --cool-grey: #9299a3;
+  --muted-crimson: #c75b65;
+  --soft-sage: #91b9a0;
+  --glass-border: rgba(255, 255, 255, 0.12);
+}
+
+html,
+body {
+  background-color: #17191c;
+  color: #e5e7eb;
+  font-family: 'Raleway', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+}
+
+.font-editorial {
+  font-family: 'Merriweather', Georgia, serif;
+}
+
+/* Luxury Ambient Background Illumination */
+.aegis-ambient-bg {
+  background:
+    radial-gradient(ellipse 75% 50% at 15% 0%, rgba(200, 205, 212, 0.07), transparent 60%),
+    radial-gradient(ellipse 60% 45% at 88% 10%, rgba(145, 185, 160, 0.05), transparent 55%),
+    radial-gradient(ellipse 60% 50% at 50% 100%, rgba(34, 37, 42, 0.8), #17191c 75%);
+  background-color: #17191c;
+}
+
+/* Frosted Glass Surface with Silver Gradient Border */
+.glass-panel {
+  position: relative;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.025) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 10px 36px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+.glass-panel-elevated {
+  position: relative;
+  background: linear-gradient(155deg, rgba(34, 37, 42, 0.88) 0%, rgba(23, 25, 28, 0.84) 100%);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(200, 205, 212, 0.18);
+  box-shadow:
+    0 16px 48px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(229, 231, 235, 0.12);
+}
+
+.silver-hairline {
+  border-color: rgba(200, 205, 212, 0.14);
+}
+
+.glass-input {
+  background: rgba(23, 25, 28, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #e5e7eb;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.glass-input:focus {
+  outline: none;
+  border-color: rgba(200, 205, 212, 0.45);
+  box-shadow: 0 0 0 3px rgba(200, 205, 212, 0.09);
+  background: rgba(34, 37, 42, 0.85);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #17191c;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(200, 205, 212, 0.18);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(200, 205, 212, 0.32);
+}
