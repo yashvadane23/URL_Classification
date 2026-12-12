@@ -54,7 +54,7 @@ export const ApiManagementPage: React.FC = () => {
       {notice && <div className="p-3 rounded-xl bg-[#91B9A0]/15 border border-[#91B9A0]/35 text-sm">{notice}</div>}
 
       <GlassCard className="p-5">
-        <h2 className="font-editorial text-base font-semibold text-[#E5E7EB] mb-3">Register External API / Enforcement Gateway</h2>
+        <h2 className="font-editorial text-base font-semibold text-[#F1EDFF] mb-3">Register External API / Enforcement Gateway</h2>
         <form onSubmit={handleSave} className="grid grid-cols-1 md:grid-cols-5 gap-3">
           <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Integration name" className="glass-input rounded-xl px-3 py-2 text-sm" required />
           <select value={itype} onChange={(e) => setItype(e.target.value)} className="glass-input rounded-xl px-3 py-2 text-sm">
@@ -70,18 +70,18 @@ export const ApiManagementPage: React.FC = () => {
       </GlassCard>
 
       <GlassCard className="p-5">
-        <h3 className="font-editorial text-base font-semibold text-[#E5E7EB] mb-3">Configured API Integrations</h3>
+        <h3 className="font-editorial text-base font-semibold text-[#F1EDFF] mb-3">Configured API Integrations</h3>
         <div className="space-y-2 text-xs">
           {integrations.map((i) => (
-            <div key={i.id} className="p-3 rounded-xl bg-white/[0.03] border border-white/10 flex justify-between items-center">
+            <div key={i.id} className="p-3 rounded-xl bg-white/[0.03] border border-[#8B5CF6]/20 flex justify-between items-center">
               <div>
-                <div className="font-semibold text-[#E5E7EB]">{i.name} ({i.integration_type})</div>
-                <div className="text-[#9299A3]">{i.endpoint_url} • Token: {i.masked_token || 'None'}</div>
+                <div className="font-semibold text-[#F1EDFF]">{i.name} ({i.integration_type})</div>
+                <div className="text-[#9F96B8]">{i.endpoint_url} • Token: {i.masked_token || 'None'}</div>
               </div>
               <VerdictBadge verdict={i.is_enabled ? 'Clean' : 'Not Configured'} />
             </div>
           ))}
-          {!integrations.length && <div className="text-[#9299A3]">No custom external webhooks or enforcement gateways configured yet.</div>}
+          {!integrations.length && <div className="text-[#9F96B8]">No custom external webhooks or enforcement gateways configured yet.</div>}
         </div>
       </GlassCard>
     </div>
@@ -198,10 +198,10 @@ export const SettingsAndLimitsPage: React.FC<{ mode: 'limits' | 'settings' }> = 
       {notice && <div className="p-3 rounded-xl bg-[#91B9A0]/15 border border-[#91B9A0]/35 text-sm">{notice}</div>}
       <GlassCard className="p-5 space-y-3">
         {filtered.map((s) => (
-          <div key={s.key} className="p-3 rounded-xl bg-white/[0.03] border border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div key={s.key} className="p-3 rounded-xl bg-white/[0.03] border border-[#8B5CF6]/20 flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div>
-              <div className="text-sm font-semibold text-[#E5E7EB]">{s.key}</div>
-              <div className="text-xs text-[#9299A3]">{s.description} ({s.category})</div>
+              <div className="text-sm font-semibold text-[#F1EDFF]">{s.key}</div>
+              <div className="text-xs text-[#9F96B8]">{s.description} ({s.category})</div>
             </div>
             <div className="flex items-center gap-2">
               <input
@@ -223,13 +223,13 @@ export const SettingsAndLimitsPage: React.FC<{ mode: 'limits' | 'settings' }> = 
       {mode === 'settings' && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
           <GlassCard className="p-5">
-            <h3 className="font-editorial text-base font-semibold text-[#E5E7EB] mb-3">Active Account Sessions</h3>
+            <h3 className="font-editorial text-base font-semibold text-[#F1EDFF] mb-3">Active Account Sessions</h3>
             <div className="space-y-2 max-h-64 overflow-y-auto text-xs">
               {sessions.map((s) => (
-                <div key={s.id} className="p-2.5 rounded-xl bg-white/[0.03] border border-white/10 flex items-center justify-between gap-2">
+                <div key={s.id} className="p-2.5 rounded-xl bg-white/[0.03] border border-[#8B5CF6]/20 flex items-center justify-between gap-2">
                   <div className="min-w-0">
-                    <div className="text-[#E5E7EB] truncate">{s.ip_address} • {s.user_agent || 'Browser Session'}</div>
-                    <div className="text-[#9299A3]">Status: {s.is_revoked ? 'Revoked' : 'Active'}</div>
+                    <div className="text-[#F1EDFF] truncate">{s.ip_address} • {s.user_agent || 'Browser Session'}</div>
+                    <div className="text-[#9F96B8]">Status: {s.is_revoked ? 'Revoked' : 'Active'}</div>
                   </div>
                   {!s.is_revoked && (
                     <SilverButton variant="danger" className="py-1 px-2.5 text-xs" onClick={() => handleRevokeSession(s.id)}>
@@ -238,23 +238,23 @@ export const SettingsAndLimitsPage: React.FC<{ mode: 'limits' | 'settings' }> = 
                   )}
                 </div>
               ))}
-              {!sessions.length && <div className="text-[#9299A3]">No sessions recorded.</div>}
+              {!sessions.length && <div className="text-[#9F96B8]">No sessions recorded.</div>}
             </div>
           </GlassCard>
 
           <GlassCard className="p-5">
-            <h3 className="font-editorial text-base font-semibold text-[#E5E7EB] mb-3">My Login History</h3>
+            <h3 className="font-editorial text-base font-semibold text-[#F1EDFF] mb-3">My Login History</h3>
             <div className="space-y-2 max-h-64 overflow-y-auto text-xs">
               {myLogins.map((l) => (
-                <div key={l.id} className="p-2.5 rounded-xl bg-white/[0.03] border border-white/10 flex justify-between items-center">
+                <div key={l.id} className="p-2.5 rounded-xl bg-white/[0.03] border border-[#8B5CF6]/20 flex justify-between items-center">
                   <div>
-                    <div className="text-[#E5E7EB]">{l.ip_address} • {l.failure_reason || 'Authenticated'}</div>
-                    <div className="text-[#9299A3]">{l.created_at}</div>
+                    <div className="text-[#F1EDFF]">{l.ip_address} • {l.failure_reason || 'Authenticated'}</div>
+                    <div className="text-[#9F96B8]">{l.created_at}</div>
                   </div>
                   <VerdictBadge verdict={l.success ? 'Clean' : 'Malicious'} />
                 </div>
               ))}
-              {!myLogins.length && <div className="text-[#9299A3]">No login events yet.</div>}
+              {!myLogins.length && <div className="text-[#9F96B8]">No login events yet.</div>}
             </div>
           </GlassCard>
         </div>
@@ -291,7 +291,7 @@ export const UsersPage: React.FC = () => {
       <GlassCard className="p-5">
         <div className="overflow-x-auto">
           <table className="w-full text-sm text-left">
-            <thead className="text-xs uppercase text-[#9299A3] border-b border-white/10">
+            <thead className="text-xs uppercase text-[#9F96B8] border-b border-[#8B5CF6]/20">
               <tr>
                 <th className="py-2 pr-3">User</th>
                 <th className="py-2 pr-3">Email</th>
@@ -303,8 +303,8 @@ export const UsersPage: React.FC = () => {
             <tbody className="divide-y divide-white/[0.06]">
               {users.map((u) => (
                 <tr key={u.id}>
-                  <td className="py-2.5 pr-3 text-[#E5E7EB] font-medium">{u.full_name} (@{u.username})</td>
-                  <td className="py-2.5 pr-3 text-[#C8CDD4]">{u.email}</td>
+                  <td className="py-2.5 pr-3 text-[#F1EDFF] font-medium">{u.full_name} (@{u.username})</td>
+                  <td className="py-2.5 pr-3 text-[#C4B5FD]">{u.email}</td>
                   <td className="py-2.5 pr-3">
                     <select
                       value={u.role}
@@ -352,28 +352,28 @@ export const AuditLogsPage: React.FC = () => {
       {error && <div className="p-3 rounded-xl bg-[#C75B65]/15 border border-[#C75B65]/40 text-sm">{error}</div>}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <GlassCard className="p-5">
-          <h3 className="font-editorial text-base font-semibold text-[#E5E7EB] mb-3">Platform Audit Events</h3>
+          <h3 className="font-editorial text-base font-semibold text-[#F1EDFF] mb-3">Platform Audit Events</h3>
           <div className="space-y-1.5 max-h-[500px] overflow-y-auto text-xs">
             {logs.map((l) => (
-              <div key={l.id} className="p-2.5 rounded-xl bg-white/[0.03] border border-white/10">
-                <div className="flex justify-between font-medium text-[#E5E7EB]">
+              <div key={l.id} className="p-2.5 rounded-xl bg-white/[0.03] border border-[#8B5CF6]/20">
+                <div className="flex justify-between font-medium text-[#F1EDFF]">
                   <span>{l.action}</span>
-                  <span className="text-[#9299A3]">{l.ip_address}</span>
+                  <span className="text-[#9F96B8]">{l.ip_address}</span>
                 </div>
-                <div className="text-[#9299A3] mt-0.5">{l.actor_email} • {l.resource_type} #{l.resource_id}</div>
+                <div className="text-[#9F96B8] mt-0.5">{l.actor_email} • {l.resource_type} #{l.resource_id}</div>
               </div>
             ))}
           </div>
         </GlassCard>
 
         <GlassCard className="p-5">
-          <h3 className="font-editorial text-base font-semibold text-[#E5E7EB] mb-3">Authentication & Login History</h3>
+          <h3 className="font-editorial text-base font-semibold text-[#F1EDFF] mb-3">Authentication & Login History</h3>
           <div className="space-y-1.5 max-h-[500px] overflow-y-auto text-xs">
             {logins.map((l) => (
-              <div key={l.id} className="p-2.5 rounded-xl bg-white/[0.03] border border-white/10 flex justify-between items-center">
+              <div key={l.id} className="p-2.5 rounded-xl bg-white/[0.03] border border-[#8B5CF6]/20 flex justify-between items-center">
                 <div>
-                  <div className="text-[#E5E7EB]">{l.email}</div>
-                  <div className="text-[#9299A3]">{l.ip_address} • {l.failure_reason || 'Authenticated'}</div>
+                  <div className="text-[#F1EDFF]">{l.email}</div>
+                  <div className="text-[#9F96B8]">{l.ip_address} • {l.failure_reason || 'Authenticated'}</div>
                 </div>
                 <VerdictBadge verdict={l.success ? 'Clean' : 'Malicious'} />
               </div>

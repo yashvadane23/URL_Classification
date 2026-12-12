@@ -31,7 +31,7 @@ const UsersPage = lazy(() => import('./pages/GovernancePages').then((m) => ({ de
 const AuditLogsPage = lazy(() => import('./pages/GovernancePages').then((m) => ({ default: m.AuditLogsPage })));
 
 const PageLoader: React.FC = () => (
-  <div className="glass-panel rounded-2xl p-10 text-center text-sm text-[#C8CDD4]">
+  <div className="glass-panel rounded-2xl p-10 text-center text-sm text-[#C4B5FD]">
     Loading security intelligence module...
   </div>
 );
@@ -40,8 +40,8 @@ const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) =
   const { user, loading } = useAuth();
   if (loading) {
     return (
-      <div className="min-h-screen aegis-ambient-bg flex items-center justify-center text-[#C8CDD4] text-sm">
-        Initializing AegisURL Security Session...
+      <div className="min-h-screen aegis-ambient-bg flex items-center justify-center text-[#C4B5FD] text-sm">
+        Initializing THREATCHECK Security Session...
       </div>
     );
   }

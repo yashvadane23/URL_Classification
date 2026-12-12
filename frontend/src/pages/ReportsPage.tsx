@@ -56,7 +56,7 @@ export const ReportsPage: React.FC = () => {
       {error && <div className="p-3 rounded-xl bg-[#C75B65]/15 border border-[#C75B65]/40 text-sm">{error}</div>}
 
       <GlassCard ornate className="p-5">
-        <h2 className="font-editorial text-base font-semibold text-[#E5E7EB] mb-3">Generate New Investigation Report</h2>
+        <h2 className="font-editorial text-base font-semibold text-[#F1EDFF] mb-3">Generate New Investigation Report</h2>
         <form onSubmit={handleGenerate} className="grid grid-cols-1 md:grid-cols-5 gap-3">
           <input
             value={title}
@@ -91,14 +91,14 @@ export const ReportsPage: React.FC = () => {
           </SilverButton>
         </form>
         {scope !== 'consolidated' && (
-          <div className="mt-3 flex gap-2 text-xs text-[#C8CDD4]">
+          <div className="mt-3 flex gap-2 text-xs text-[#C4B5FD]">
             <span>Format:</span>
             {(['pdf', 'xlsx', 'csv', 'json'] as const).map((f) => (
               <button
                 key={f}
                 type="button"
                 onClick={() => setFormat(f)}
-                className={`px-2.5 py-1 rounded-lg border ${format === f ? 'border-[#C8CDD4]/50 bg-white/10' : 'border-white/10'}`}
+                className={`px-2.5 py-1 rounded-lg border ${format === f ? 'border-[#C4B5FD]/50 bg-white/10' : 'border-[#8B5CF6]/20'}`}
               >
                 {f.toUpperCase()}
               </button>
@@ -108,10 +108,10 @@ export const ReportsPage: React.FC = () => {
       </GlassCard>
 
       <GlassCard className="p-5">
-        <h3 className="font-editorial text-base font-semibold text-[#E5E7EB] mb-3">Generated Reports Archive</h3>
+        <h3 className="font-editorial text-base font-semibold text-[#F1EDFF] mb-3">Generated Reports Archive</h3>
         <div className="overflow-x-auto">
           <table className="w-full text-sm text-left">
-            <thead className="text-xs uppercase text-[#9299A3] border-b border-white/10">
+            <thead className="text-xs uppercase text-[#9F96B8] border-b border-[#8B5CF6]/20">
               <tr>
                 <th className="py-2 pr-3">ID</th>
                 <th className="py-2 pr-3">Title</th>
@@ -125,12 +125,12 @@ export const ReportsPage: React.FC = () => {
             <tbody className="divide-y divide-white/[0.06]">
               {reports.map((r) => (
                 <tr key={r.id}>
-                  <td className="py-2.5 pr-3 text-[#9299A3]">#{r.id}</td>
-                  <td className="py-2.5 pr-3 text-[#E5E7EB] font-medium">{r.title}</td>
-                  <td className="py-2.5 pr-3 text-xs uppercase text-[#C8CDD4]">{r.scope}</td>
+                  <td className="py-2.5 pr-3 text-[#9F96B8]">#{r.id}</td>
+                  <td className="py-2.5 pr-3 text-[#F1EDFF] font-medium">{r.title}</td>
+                  <td className="py-2.5 pr-3 text-xs uppercase text-[#C4B5FD]">{r.scope}</td>
                   <td className="py-2.5 pr-3 text-xs uppercase text-[#91B9A0]">{r.format}</td>
-                  <td className="py-2.5 pr-3 text-xs text-[#C8CDD4]">{r.summary_stats?.total_urls_analyzed ?? 0}</td>
-                  <td className="py-2.5 pr-3 text-xs text-[#9299A3]">{(r.file_size_bytes / 1024).toFixed(1)} KB</td>
+                  <td className="py-2.5 pr-3 text-xs text-[#C4B5FD]">{r.summary_stats?.total_urls_analyzed ?? 0}</td>
+                  <td className="py-2.5 pr-3 text-xs text-[#9F96B8]">{(r.file_size_bytes / 1024).toFixed(1)} KB</td>
                   <td className="py-2.5">
                     <SilverButton
                       variant="ghost"
@@ -144,7 +144,7 @@ export const ReportsPage: React.FC = () => {
               ))}
               {!reports.length && (
                 <tr>
-                  <td colSpan={7} className="py-6 text-center text-[#9299A3]">
+                  <td colSpan={7} className="py-6 text-center text-[#9F96B8]">
                     No reports generated yet.
                   </td>
                 </tr>

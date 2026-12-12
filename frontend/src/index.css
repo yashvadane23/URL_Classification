@@ -3,77 +3,92 @@
 @tailwind utilities;
 
 :root {
-  --bg-charcoal: #17191c;
-  --bg-graphite: #22252a;
-  --dark-glass: rgba(255, 255, 255, 0.04);
-  --moonlight-silver: #c8cdd4;
-  --platinum-silver: #e5e7eb;
-  --cool-grey: #9299a3;
-  --muted-crimson: #c75b65;
-  --soft-sage: #91b9a0;
-  --glass-border: rgba(255, 255, 255, 0.12);
+  --bg-obsidian: #0d0b16;
+  --bg-deep-purple: #211a35;
+  --electric-violet: #8b5cf6;
+  --soft-lavender: #c4b5fd;
+  --phantom-white: #f1edff;
+  --muted-lavender: #9f96b8;
+  --glass-border: rgba(139, 92, 246, 0.24);
 }
 
 html,
 body {
-  background-color: #17191c;
-  color: #e5e7eb;
-  font-family: 'Raleway', system-ui, -apple-system, sans-serif;
+  background-color: #0d0b16;
+  color: #f1edff;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
   min-height: 100vh;
 }
 
 .font-editorial {
-  font-family: 'Merriweather', Georgia, serif;
+  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
 }
 
-/* Luxury Ambient Background Illumination */
+.font-brand {
+  font-family: 'Cinzel', Georgia, serif;
+  letter-spacing: 0.08em;
+}
+
+/* Obsidian & Electric Violet Ambient Illumination */
 .aegis-ambient-bg {
   background:
-    radial-gradient(ellipse 75% 50% at 15% 0%, rgba(200, 205, 212, 0.07), transparent 60%),
-    radial-gradient(ellipse 60% 45% at 88% 10%, rgba(145, 185, 160, 0.05), transparent 55%),
-    radial-gradient(ellipse 60% 50% at 50% 100%, rgba(34, 37, 42, 0.8), #17191c 75%);
-  background-color: #17191c;
+    radial-gradient(ellipse 75% 50% at 15% 0%, rgba(139, 92, 246, 0.16), transparent 60%),
+    radial-gradient(ellipse 60% 45% at 88% 10%, rgba(196, 181, 253, 0.1), transparent 55%),
+    radial-gradient(ellipse 65% 55% at 50% 100%, rgba(33, 26, 53, 0.9), #0d0b16 78%);
+  background-color: #0d0b16;
 }
 
-/* Frosted Glass Surface with Silver Gradient Border */
+/* Transparent Dark Purple Glass Surface with Subtle Violet Glow */
 .glass-panel {
   position: relative;
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.025) 100%);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(145deg, rgba(33, 26, 53, 0.62) 0%, rgba(13, 11, 22, 0.72) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(139, 92, 246, 0.24);
   box-shadow:
-    0 10px 36px rgba(0, 0, 0, 0.42),
-    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+    0 12px 38px rgba(5, 3, 12, 0.55),
+    0 0 22px rgba(139, 92, 246, 0.08),
+    inset 0 1px 0 rgba(196, 181, 253, 0.14);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
+.glass-panel:hover {
+  border-color: rgba(196, 181, 253, 0.34);
+}
+
+/* Deep Purple Elevated Sidebar & Modals */
 .glass-panel-elevated {
   position: relative;
-  background: linear-gradient(155deg, rgba(34, 37, 42, 0.88) 0%, rgba(23, 25, 28, 0.84) 100%);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-  border: 1px solid rgba(200, 205, 212, 0.18);
+  background: linear-gradient(165deg, rgba(33, 26, 53, 0.94) 0%, rgba(20, 15, 34, 0.94) 100%);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(139, 92, 246, 0.3);
   box-shadow:
-    0 16px 48px rgba(0, 0, 0, 0.5),
-    inset 0 1px 0 rgba(229, 231, 235, 0.12);
-}
-
-.silver-hairline {
-  border-color: rgba(200, 205, 212, 0.14);
+    0 18px 50px rgba(5, 3, 12, 0.65),
+    0 0 28px rgba(139, 92, 246, 0.14),
+    inset 0 1px 0 rgba(241, 237, 255, 0.12);
 }
 
 .glass-input {
-  background: rgba(23, 25, 28, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #e5e7eb;
+  background: rgba(13, 11, 22, 0.78);
+  border: 1px solid rgba(139, 92, 246, 0.28);
+  color: #f1edff;
   transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.glass-input::placeholder {
+  color: #8b82a8;
+}
+
+.glass-input:hover {
+  border-color: rgba(196, 181, 253, 0.42);
 }
 
 .glass-input:focus {
   outline: none;
-  border-color: rgba(200, 205, 212, 0.45);
-  box-shadow: 0 0 0 3px rgba(200, 205, 212, 0.09);
-  background: rgba(34, 37, 42, 0.85);
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.22);
+  background: rgba(33, 26, 53, 0.82);
 }
 
 /* Custom subtle scrollbars */
@@ -82,12 +97,12 @@ body {
   height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #17191c;
+  background: #0d0b16;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(200, 205, 212, 0.18);
+  background: rgba(139, 92, 246, 0.32);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(200, 205, 212, 0.32);
+  background: rgba(196, 181, 253, 0.55);
 }

@@ -400,11 +400,11 @@ def export_dns_blocklist(
             w.writerow([d, "block"])
         return buf.getvalue()
     if format == "rpz":
-        lines = ["; AegisURL Response Policy Zone (RPZ) Export", "$TTL 60"]
+        lines = ["; THREATCHECK Response Policy Zone (RPZ) Export", "$TTL 60"]
         for d in domains:
             lines.append(f"{d}. CNAME .")
         return "\n".join(lines)
-    lines = ["# AegisURL DNS Blocking Profile (Hosts / Mobile DNS Compatible)"]
+    lines = ["# THREATCHECK DNS Blocking Profile (Hosts / Mobile DNS Compatible)"]
     for d in domains:
         lines.append(f"0.0.0.0 {d}")
     return "\n".join(lines)

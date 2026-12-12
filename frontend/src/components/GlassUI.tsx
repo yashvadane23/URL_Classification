@@ -26,14 +26,14 @@ export const PageHeader: React.FC<{
   <div className="mb-6">
     <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
       <div>
-        <h1 className="font-editorial text-2xl md:text-3xl font-bold tracking-tight text-[#E5E7EB]">
+        <h1 className="font-editorial text-2xl md:text-3xl font-bold tracking-tight text-[#F1EDFF]">
           {title}
         </h1>
-        <p className="mt-1 text-sm text-[#9299A3] max-w-2xl">{subtitle}</p>
+        <p className="mt-1 text-sm text-[#C4B5FD]/80 max-w-2xl">{subtitle}</p>
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2.5">{actions}</div>}
     </div>
-    <ArabicArchDivider className="mt-3 opacity-80" />
+    <ArabicArchDivider className="mt-3 opacity-85" />
   </div>
 );
 
@@ -46,40 +46,44 @@ export const StatTile: React.FC<{
 }> = ({ label, value, hint, tone = 'neutral', icon }) => {
   const toneBorder =
     tone === 'sage'
-      ? 'border-[#91B9A0]/25'
+      ? 'border-[#91B9A0]/35'
       : tone === 'crimson'
-        ? 'border-[#C75B65]/30'
-        : 'border-white/12';
+        ? 'border-[#C75B65]/40'
+        : 'border-[#8B5CF6]/25';
   const valueColor =
     tone === 'sage'
       ? 'text-[#91B9A0]'
       : tone === 'crimson'
         ? 'text-[#C75B65]'
-        : 'text-[#E5E7EB]';
+        : tone === 'silver'
+          ? 'text-[#C4B5FD]'
+          : 'text-[#F1EDFF]';
 
   return (
-    <div className={`glass-panel rounded-2xl p-4 border ${toneBorder} transition hover:border-[#C8CDD4]/30`}>
+    <div
+      className={`glass-panel rounded-2xl p-4 border ${toneBorder} transition duration-200 hover:border-[#C4B5FD]/50 hover:shadow-[0_0_20px_rgba(139,92,246,0.18)]`}
+    >
       <div className="flex items-start justify-between gap-2">
-        <span className="text-xs uppercase tracking-wider text-[#9299A3] font-medium">{label}</span>
-        {icon && <span className="text-[#C8CDD4]/70">{icon}</span>}
+        <span className="text-xs uppercase tracking-wider text-[#C4B5FD]/75 font-medium">{label}</span>
+        {icon && <span className="text-[#C4B5FD]/80">{icon}</span>}
       </div>
       <div className={`mt-2 text-2xl font-semibold tracking-tight ${valueColor}`}>{value}</div>
-      {hint && <div className="mt-1 text-xs text-[#9299A3] truncate">{hint}</div>}
+      {hint && <div className="mt-1 text-xs text-[#9F96B8] truncate">{hint}</div>}
     </div>
   );
 };
 
 export const VerdictBadge: React.FC<{ verdict: string }> = ({ verdict }) => {
   const v = (verdict || 'unknown').toLowerCase();
-  let cls = 'bg-[#9299A3]/15 text-[#C8CDD4] border-[#9299A3]/30';
+  let cls = 'bg-[#8B5CF6]/15 text-[#C4B5FD] border-[#8B5CF6]/35';
   if (v === 'safe' || v === 'clean') {
     cls = 'bg-[#91B9A0]/15 text-[#91B9A0] border-[#91B9A0]/35';
   } else if (v === 'malicious' || v === 'phishing' || v === 'malware') {
-    cls = 'bg-[#C75B65]/18 text-[#C75B65] border-[#C75B65]/40';
+    cls = 'bg-[#C75B65]/20 text-[#F1EDFF] border-[#C75B65]/50';
   } else if (v === 'suspicious' || v === 'spam') {
-    cls = 'bg-amber-400/10 text-amber-200 border-amber-300/30';
+    cls = 'bg-amber-400/12 text-amber-200 border-amber-300/35';
   } else if (v === 'not supported' || v === 'not configured' || v === 'api error' || v === 'rate limited') {
-    cls = 'bg-white/[0.04] text-[#9299A3] border-white/10';
+    cls = 'bg-[#211A35]/70 text-[#9F96B8] border-[#8B5CF6]/20';
   }
   return (
     <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border capitalize ${cls}`}>
@@ -92,13 +96,13 @@ export const SilverButton: React.FC<
   React.ButtonHTMLAttributes<HTMLButtonElement> & { variant?: 'primary' | 'ghost' | 'danger' }
 > = ({ variant = 'primary', className = '', children, ...props }) => {
   const base =
-    'inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition disabled:opacity-45 disabled:cursor-not-allowed';
+    'inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition-all duration-200 disabled:opacity-45 disabled:cursor-not-allowed';
   const style =
     variant === 'primary'
-      ? 'bg-gradient-to-r from-[#C8CDD4]/25 to-[#E5E7EB]/15 hover:from-[#C8CDD4]/35 hover:to-[#E5E7EB]/25 text-[#E5E7EB] border border-[#C8CDD4]/35 shadow-glass-sm'
+      ? 'bg-[#8B5CF6] hover:bg-[#C4B5FD] hover:text-[#0D0B16] text-[#F1EDFF] border border-[#C4B5FD]/40 shadow-[0_0_18px_rgba(139,92,246,0.35)] hover:shadow-[0_0_24px_rgba(196,181,253,0.45)]'
       : variant === 'danger'
-        ? 'bg-[#C75B65]/20 hover:bg-[#C75B65]/30 text-[#E5E7EB] border border-[#C75B65]/45'
-        : 'bg-white/[0.04] hover:bg-white/[0.09] text-[#C8CDD4] border border-white/12';
+        ? 'bg-[#C75B65]/25 hover:bg-[#C75B65]/40 text-[#F1EDFF] border border-[#C75B65]/50'
+        : 'bg-[#211A35]/70 hover:bg-[#8B5CF6]/20 text-[#F1EDFF] hover:text-[#C4B5FD] border border-[#8B5CF6]/30 hover:border-[#C4B5FD]/50';
 
   return (
     <button className={`${base} ${style} ${className}`} {...props}>

@@ -189,10 +189,10 @@ export const BlockingPage: React.FC = () => {
               <ShieldCheck className="w-4 h-4" /> Evaluate
             </SilverButton>
           </form>
-          <div className="text-xs text-[#9299A3]">
-            Browser Extension Check API: <code className="text-[#E5E7EB]">GET /api/v1/blocking/extension/check?url=...</code>
+          <div className="text-xs text-[#9F96B8]">
+            Browser Extension Check API: <code className="text-[#F1EDFF]">GET /api/v1/blocking/extension/check?url=...</code>
             {evalResult && (
-              <div className="mt-1.5 text-[#E5E7EB]">
+              <div className="mt-1.5 text-[#F1EDFF]">
                 Decision: <strong className={evalResult.is_blocked ? 'text-[#C75B65]' : 'text-[#91B9A0]'}>{evalResult.action.toUpperCase()}</strong> — {evalResult.reason} (Confirmed: {String(evalResult.enforcement_confirmed)})
               </div>
             )}
@@ -202,7 +202,7 @@ export const BlockingPage: React.FC = () => {
 
       {/* Priority Blocking Rules */}
       <GlassCard className="p-5">
-        <h2 className="font-editorial text-base font-semibold text-[#E5E7EB] mb-3">Priority Blocking Rules</h2>
+        <h2 className="font-editorial text-base font-semibold text-[#F1EDFF] mb-3">Priority Blocking Rules</h2>
         <form onSubmit={handleCreateRule} className="grid grid-cols-1 md:grid-cols-5 gap-3 mb-4">
           <input value={newRuleName} onChange={(e) => setNewRuleName(e.target.value)} placeholder="Rule name" className="glass-input rounded-xl px-3 py-2 text-sm" />
           <select value={newRuleType} onChange={(e) => setNewRuleType(e.target.value)} className="glass-input rounded-xl px-3 py-2 text-sm">
@@ -219,22 +219,22 @@ export const BlockingPage: React.FC = () => {
 
         <div className="space-y-2">
           {rules.map((r) => (
-            <div key={r.id} className="p-3 rounded-xl bg-white/[0.03] border border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div key={r.id} className="p-3 rounded-xl bg-white/[0.03] border border-[#8B5CF6]/20 flex flex-wrap items-center justify-between gap-3 text-xs">
               <div>
-                <span className="font-semibold text-[#E5E7EB]">[P{r.priority}] {r.name}</span>{' '}
-                <span className="text-[#9299A3]">({r.rule_type} • pattern: {r.match_pattern} • action: {r.action})</span>
-                <div className="text-[11px] text-[#9299A3]">{r.notes}</div>
+                <span className="font-semibold text-[#F1EDFF]">[P{r.priority}] {r.name}</span>{' '}
+                <span className="text-[#9F96B8]">({r.rule_type} • pattern: {r.match_pattern} • action: {r.action})</span>
+                <div className="text-[11px] text-[#9F96B8]">{r.notes}</div>
               </div>
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => handleToggleRule(r.id)}
-                  className={`px-3 py-1 rounded-lg border ${r.is_enabled ? 'border-[#91B9A0]/40 text-[#91B9A0]' : 'border-white/15 text-[#9299A3]'}`}
+                  className={`px-3 py-1 rounded-lg border ${r.is_enabled ? 'border-[#91B9A0]/40 text-[#91B9A0]' : 'border-[#8B5CF6]/30 text-[#9F96B8]'}`}
                 >
                   {r.is_enabled ? 'Enabled' : 'Disabled'}
                 </button>
                 <button
                   onClick={async () => { await apiRequest(`/blocking/rules/${r.id}`, { method: 'DELETE' }); loadAll(); }}
-                  className="p-1.5 text-[#9299A3] hover:text-[#C75B65]"
+                  className="p-1.5 text-[#9F96B8] hover:text-[#C75B65]"
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>
@@ -247,19 +247,19 @@ export const BlockingPage: React.FC = () => {
       {/* Allowlist & Blocklist */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <GlassCard className="p-5">
-          <h3 className="font-editorial text-base font-semibold text-[#E5E7EB] mb-3">Custom Allowlist & Overrides</h3>
+          <h3 className="font-editorial text-base font-semibold text-[#F1EDFF] mb-3">Custom Allowlist & Overrides</h3>
           <form onSubmit={handleAddAllow} className="flex gap-2 mb-3">
             <input value={allowPattern} onChange={(e) => setAllowPattern(e.target.value)} placeholder="Add trusted domain (e.g. partner.org)" className="glass-input flex-1 rounded-xl px-3 py-2 text-sm" />
             <SilverButton type="submit">Allow</SilverButton>
           </form>
           <div className="space-y-1.5 max-h-56 overflow-y-auto text-xs">
             {allowlist.map((a) => (
-              <div key={a.id} className="p-2 rounded-lg bg-white/[0.03] border border-white/10 flex justify-between items-center">
+              <div key={a.id} className="p-2 rounded-lg bg-white/[0.03] border border-[#8B5CF6]/20 flex justify-between items-center">
                 <div>
                   <span className="text-[#91B9A0] font-medium">{a.pattern}</span>
-                  <div className="text-[11px] text-[#9299A3]">{a.reason}</div>
+                  <div className="text-[11px] text-[#9F96B8]">{a.reason}</div>
                 </div>
-                <button onClick={async () => { await apiRequest(`/blocking/allowlist/${a.id}`, { method: 'DELETE' }); loadAll(); }} className="text-[#9299A3] hover:text-[#C75B65]">
+                <button onClick={async () => { await apiRequest(`/blocking/allowlist/${a.id}`, { method: 'DELETE' }); loadAll(); }} className="text-[#9F96B8] hover:text-[#C75B65]">
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>
               </div>
@@ -268,19 +268,19 @@ export const BlockingPage: React.FC = () => {
         </GlassCard>
 
         <GlassCard className="p-5">
-          <h3 className="font-editorial text-base font-semibold text-[#E5E7EB] mb-3">Custom Blocklist</h3>
+          <h3 className="font-editorial text-base font-semibold text-[#F1EDFF] mb-3">Custom Blocklist</h3>
           <form onSubmit={handleAddBlock} className="flex gap-2 mb-3">
             <input value={blockPattern} onChange={(e) => setBlockPattern(e.target.value)} placeholder="Add blocked domain (e.g. evil-phish.xyz)" className="glass-input flex-1 rounded-xl px-3 py-2 text-sm" />
             <SilverButton type="submit" variant="danger">Block</SilverButton>
           </form>
           <div className="space-y-1.5 max-h-56 overflow-y-auto text-xs">
             {blocklist.map((b) => (
-              <div key={b.id} className="p-2 rounded-lg bg-white/[0.03] border border-white/10 flex justify-between items-center">
+              <div key={b.id} className="p-2 rounded-lg bg-white/[0.03] border border-[#8B5CF6]/20 flex justify-between items-center">
                 <div>
                   <span className="text-[#C75B65] font-medium">{b.pattern}</span>
-                  <div className="text-[11px] text-[#9299A3]">{b.reason} ({b.enforcement_status})</div>
+                  <div className="text-[11px] text-[#9F96B8]">{b.reason} ({b.enforcement_status})</div>
                 </div>
-                <button onClick={async () => { await apiRequest(`/blocking/blocklist/${b.id}`, { method: 'DELETE' }); loadAll(); }} className="text-[#9299A3] hover:text-[#C75B65]">
+                <button onClick={async () => { await apiRequest(`/blocking/blocklist/${b.id}`, { method: 'DELETE' }); loadAll(); }} className="text-[#9F96B8] hover:text-[#C75B65]">
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>
               </div>
@@ -292,13 +292,13 @@ export const BlockingPage: React.FC = () => {
       {/* False Positive Queue & Blocking Audit Logs */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <GlassCard className="p-5">
-          <h3 className="font-editorial text-base font-semibold text-[#E5E7EB] mb-3">False-Positive & Override Queue</h3>
+          <h3 className="font-editorial text-base font-semibold text-[#F1EDFF] mb-3">False-Positive & Override Queue</h3>
           <div className="space-y-2 max-h-56 overflow-y-auto text-xs">
             {fps.map((fp) => (
-              <div key={fp.id} className="p-2.5 rounded-xl bg-white/[0.03] border border-white/10 flex items-center justify-between gap-2">
+              <div key={fp.id} className="p-2.5 rounded-xl bg-white/[0.03] border border-[#8B5CF6]/20 flex items-center justify-between gap-2">
                 <div className="min-w-0">
-                  <div className="text-[#E5E7EB] truncate">{fp.url}</div>
-                  <div className="text-[#9299A3]">{fp.reason} • Status: {fp.status}</div>
+                  <div className="text-[#F1EDFF] truncate">{fp.url}</div>
+                  <div className="text-[#9F96B8]">{fp.reason} • Status: {fp.status}</div>
                 </div>
                 {fp.status === 'pending' && (
                   <div className="flex gap-1.5">
@@ -312,17 +312,17 @@ export const BlockingPage: React.FC = () => {
                 )}
               </div>
             ))}
-            {!fps.length && <div className="text-[#9299A3]">No false-positive reports pending.</div>}
+            {!fps.length && <div className="text-[#9F96B8]">No false-positive reports pending.</div>}
           </div>
         </GlassCard>
 
         <GlassCard className="p-5">
-          <h3 className="font-editorial text-base font-semibold text-[#E5E7EB] mb-3">Blocking Audit Trail</h3>
+          <h3 className="font-editorial text-base font-semibold text-[#F1EDFF] mb-3">Blocking Audit Trail</h3>
           <div className="space-y-1.5 max-h-56 overflow-y-auto text-xs">
             {logs.map((l) => (
               <div key={l.id} className="p-2 rounded-lg bg-white/[0.02] border border-white/[0.06] flex justify-between">
-                <span className="truncate max-w-xs text-[#C8CDD4]">[{l.action}] {l.target}</span>
-                <span className="text-[#9299A3]">{l.decision}</span>
+                <span className="truncate max-w-xs text-[#C4B5FD]">[{l.action}] {l.target}</span>
+                <span className="text-[#9F96B8]">{l.decision}</span>
               </div>
             ))}
           </div>

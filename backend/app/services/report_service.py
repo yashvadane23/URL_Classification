@@ -174,7 +174,7 @@ def generate_report_file(
         header_fill = PatternFill(start_color="22252A", end_color="22252A", fill_type="solid")
         header_font = Font(color="E5E7EB", bold=True)
 
-        ws_exec.append(["AegisURL Threat Intelligence Report", title])
+        ws_exec.append(["THREATCHECK Threat Intelligence Report", title])
         ws_exec.append(["Generated At (UTC)", dataset["generated_at"]])
         ws_exec.append(["Scope", scope])
         es = dataset["executive_summary"]
@@ -244,7 +244,7 @@ def generate_report_file(
 
         es = dataset["executive_summary"]
         story: List[Any] = [
-            Paragraph(f"AegisURL Threat Intelligence Report: {xml_escape(title)}", title_style),
+            Paragraph(f"THREATCHECK Threat Intelligence Report: {xml_escape(title)}", title_style),
             Spacer(1, 6),
             Paragraph(f"Generated: {xml_escape(dataset['generated_at'])} | Scope: {scope.upper()}", body_style),
             Spacer(1, 12),

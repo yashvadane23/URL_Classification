@@ -4,21 +4,22 @@ export default {
   theme: {
     extend: {
       colors: {
-        charcoal: '#17191C',
-        graphite: '#22252A',
-        moonlight: '#C8CDD4',
-        platinum: '#E5E7EB',
-        coolgrey: '#9299A3',
+        obsidian: '#0D0B16',
+        deeppurple: '#211A35',
+        electricviolet: '#8B5CF6',
+        softlavender: '#C4B5FD',
+        phantom: '#F1EDFF',
         crimson: '#C75B65',
         sage: '#91B9A0',
       },
       fontFamily: {
-        sans: ['Raleway', 'system-ui', '-apple-system', 'sans-serif'],
-        serif: ['Merriweather', 'Georgia', 'serif'],
+        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        display: ['Space Grotesk', 'Inter', 'sans-serif'],
+        brand: ['Cinzel', 'Georgia', 'serif'],
       },
       boxShadow: {
-        glass: '0 8px 32px 0 rgba(0, 0, 0, 0.36)',
-        'glass-sm': '0 4px 18px 0 rgba(0, 0, 0, 0.28)',
+        glass: '0 8px 32px 0 rgba(13, 11, 22, 0.55), 0 0 24px rgba(139, 92, 246, 0.12)',
+        'glass-sm': '0 4px 18px 0 rgba(13, 11, 22, 0.45), 0 0 14px rgba(139, 92, 246, 0.14)',
       },
     },
   },

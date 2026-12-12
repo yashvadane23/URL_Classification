@@ -84,14 +84,14 @@ export const Layout: React.FC = () => {
   };
 
   const renderSidebarBody = () => (
-    <div className="flex flex-col h-full">
-      <div className="px-4 pt-5 pb-4 border-b border-white/10 flex items-center gap-3">
+    <div className="flex flex-col h-full bg-[#211A35]/85">
+      <div className="px-4 pt-5 pb-4 border-b border-[#8B5CF6]/25 flex items-center gap-3">
         <ArabicOctagonCrest className="w-9 h-9 shrink-0" />
         <div className="min-w-0">
-          <div className="font-editorial text-base font-bold text-[#E5E7EB] tracking-wide truncate">
-            AegisURL
+          <div className="font-brand text-base font-bold text-[#F1EDFF] tracking-widest truncate">
+            THREATCHECK
           </div>
-          <div className="text-[11px] uppercase tracking-[0.16em] text-[#9299A3]">
+          <div className="text-[11px] uppercase tracking-[0.14em] text-[#C4B5FD]/75">
             Threat Intelligence
           </div>
         </div>
@@ -103,7 +103,7 @@ export const Layout: React.FC = () => {
           if (!visibleItems.length) return null;
           return (
             <div key={sec.title}>
-              <div className="px-3 mb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#9299A3]/80">
+              <div className="px-3 mb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#C4B5FD]/60">
                 {sec.title}
               </div>
               <div className="space-y-1">
@@ -114,10 +114,10 @@ export const Layout: React.FC = () => {
                     end={item.to === '/'}
                     onClick={() => setMobileOpen(false)}
                     className={({ isActive }) =>
-                      `flex items-center gap-3 px-3 py-2 rounded-xl text-sm transition ${
+                      `flex items-center gap-3 px-3 py-2 rounded-xl text-sm transition-all duration-200 ${
                         isActive
-                          ? 'bg-gradient-to-r from-[#C8CDD4]/20 to-white/[0.04] text-[#E5E7EB] border border-[#C8CDD4]/30 shadow-glass-sm'
-                          : 'text-[#9299A3] hover:text-[#E5E7EB] hover:bg-white/[0.04] border border-transparent'
+                          ? 'bg-[#8B5CF6]/25 text-[#F1EDFF] border border-[#8B5CF6]/55 shadow-[0_0_16px_rgba(139,92,246,0.22)]'
+                          : 'text-[#C4B5FD]/75 hover:text-[#F1EDFF] hover:bg-[#8B5CF6]/12 hover:border-[#C4B5FD]/30 border border-transparent'
                       }`
                     }
                   >
@@ -131,19 +131,19 @@ export const Layout: React.FC = () => {
         })}
       </nav>
 
-      <div className="p-3 border-t border-white/10">
+      <div className="p-3 border-t border-[#8B5CF6]/25">
         <div className="glass-panel rounded-xl p-3 flex items-center justify-between gap-2">
           <div className="min-w-0">
-            <div className="text-xs font-semibold text-[#E5E7EB] truncate">{user?.full_name || user?.username}</div>
-            <div className="text-[11px] text-[#9299A3] flex items-center gap-1.5">
-              <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#91B9A0]" />
+            <div className="text-xs font-semibold text-[#F1EDFF] truncate">{user?.full_name || user?.username}</div>
+            <div className="text-[11px] text-[#C4B5FD]/75 flex items-center gap-1.5">
+              <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#8B5CF6]" />
               <span className="uppercase tracking-wider">{user?.role}</span>
             </div>
           </div>
           <button
             onClick={handleLogout}
             title="Sign out"
-            className="p-2 rounded-lg text-[#9299A3] hover:text-[#C75B65] hover:bg-white/[0.06] transition"
+            className="p-2 rounded-lg text-[#C4B5FD]/75 hover:text-[#C75B65] hover:bg-[#8B5CF6]/15 transition"
           >
             <LogOut className="w-4 h-4" />
           </button>
@@ -154,7 +154,7 @@ export const Layout: React.FC = () => {
 
   return (
     <div className="min-h-screen aegis-ambient-bg flex">
-      {/* Desktop Floating Sidebar */}
+      {/* Desktop Floating Deep Purple Sidebar */}
       <aside className="hidden lg:block w-72 shrink-0 p-4">
         <div className="glass-panel-elevated rounded-2xl h-[calc(100vh-2rem)] sticky top-4 overflow-hidden">
           {renderSidebarBody()}
@@ -164,11 +164,11 @@ export const Layout: React.FC = () => {
       {/* Mobile Drawer */}
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
-          <div className="fixed inset-0 bg-black/70 backdrop-blur-sm" onClick={() => setMobileOpen(false)} />
+          <div className="fixed inset-0 bg-[#0D0B16]/80 backdrop-blur-sm" onClick={() => setMobileOpen(false)} />
           <div className="relative z-10 w-72 max-w-[85vw] glass-panel-elevated h-full">
             <button
               onClick={() => setMobileOpen(false)}
-              className="absolute top-4 right-4 p-1.5 rounded-lg text-[#9299A3] hover:text-[#E5E7EB]"
+              className="absolute top-4 right-4 p-1.5 rounded-lg text-[#C4B5FD] hover:text-[#F1EDFF]"
             >
               <X className="w-5 h-5" />
             </button>
@@ -179,14 +179,14 @@ export const Layout: React.FC = () => {
 
       {/* Main Content */}
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="lg:hidden sticky top-0 z-30 glass-panel-elevated border-b border-white/10 px-4 py-3 flex items-center justify-between">
+        <header className="lg:hidden sticky top-0 z-30 glass-panel-elevated border-b border-[#8B5CF6]/25 px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <ArabicOctagonCrest className="w-7 h-7" />
-            <span className="font-editorial font-bold text-[#E5E7EB]">AegisURL</span>
+            <span className="font-brand font-bold text-sm text-[#F1EDFF] tracking-widest">THREATCHECK</span>
           </div>
           <button
             onClick={() => setMobileOpen(true)}
-            className="p-2 rounded-xl bg-white/[0.05] border border-white/10 text-[#C8CDD4]"
+            className="p-2 rounded-xl bg-[#211A35] border border-[#8B5CF6]/35 text-[#C4B5FD]"
           >
             <Menu className="w-5 h-5" />
           </button>

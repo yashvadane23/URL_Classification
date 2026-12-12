@@ -1,4 +1,4 @@
-Write-Host "Starting AegisURL Threat Intelligence Platform (Windows Dev)..." -ForegroundColor Cyan
+Write-Host "Starting THREATCHECK Threat Intelligence Platform (Windows Dev)..." -ForegroundColor Cyan
 
 $RootDir = Split-Path -Parent $PSScriptRoot
 $BackendDir = Join-Path $RootDir "backend"

@@ -75,7 +75,7 @@ export const HistoryPage: React.FC = () => {
       <GlassCard className="p-4">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
           <div className="relative md:col-span-2">
-            <Search className="w-4 h-4 text-[#9299A3] absolute left-3.5 top-3" />
+            <Search className="w-4 h-4 text-[#9F96B8] absolute left-3.5 top-3" />
             <input
               type="text"
               value={q}
@@ -102,7 +102,7 @@ export const HistoryPage: React.FC = () => {
       <GlassCard className="p-5">
         <div className="overflow-x-auto">
           <table className="w-full text-sm text-left">
-            <thead className="text-xs uppercase text-[#9299A3] border-b border-white/10">
+            <thead className="text-xs uppercase text-[#9F96B8] border-b border-[#8B5CF6]/20">
               <tr>
                 <th className="py-2.5 pr-3">ID</th>
                 <th className="py-2.5 pr-3">URL</th>
@@ -121,11 +121,11 @@ export const HistoryPage: React.FC = () => {
                   onClick={() => navigate(`/analyze?scanId=${s.id}`)}
                   className="hover:bg-white/[0.04] cursor-pointer transition"
                 >
-                  <td className="py-2.5 pr-3 text-[#9299A3]">#{s.id}</td>
-                  <td className="py-2.5 pr-3 max-w-sm truncate text-[#E5E7EB] font-medium">{s.normalized_url}</td>
+                  <td className="py-2.5 pr-3 text-[#9F96B8]">#{s.id}</td>
+                  <td className="py-2.5 pr-3 max-w-sm truncate text-[#F1EDFF] font-medium">{s.normalized_url}</td>
                   <td className="py-2.5 pr-3"><VerdictBadge verdict={s.verdict_status} /></td>
-                  <td className="py-2.5 pr-3 text-[#C8CDD4]">{s.risk_score}</td>
-                  <td className="py-2.5 pr-3 text-[#C8CDD4]">{s.primary_category_name}</td>
+                  <td className="py-2.5 pr-3 text-[#C4B5FD]">{s.risk_score}</td>
+                  <td className="py-2.5 pr-3 text-[#C4B5FD]">{s.primary_category_name}</td>
                   <td className="py-2.5 pr-3">
                     {s.is_blocked ? (
                       <span className="text-xs text-[#C75B65]">Blocked</span>
@@ -133,11 +133,11 @@ export const HistoryPage: React.FC = () => {
                       <span className="text-xs text-[#91B9A0]">Permitted</span>
                     )}
                   </td>
-                  <td className="py-2.5 pr-3 text-xs text-[#9299A3]">{s.scan_duration_ms} ms</td>
+                  <td className="py-2.5 pr-3 text-xs text-[#9F96B8]">{s.scan_duration_ms} ms</td>
                   <td className="py-2.5">
                     <button
                       onClick={(e) => handleDelete(e, s.id)}
-                      className="p-1.5 rounded-lg text-[#9299A3] hover:text-[#C75B65] hover:bg-white/[0.06]"
+                      className="p-1.5 rounded-lg text-[#9F96B8] hover:text-[#C75B65] hover:bg-white/[0.06]"
                       title="Delete scan"
                     >
                       <Trash2 className="w-4 h-4" />
@@ -147,7 +147,7 @@ export const HistoryPage: React.FC = () => {
               ))}
               {!items.length && (
                 <tr>
-                  <td colSpan={8} className="py-8 text-center text-[#9299A3]">
+                  <td colSpan={8} className="py-8 text-center text-[#9F96B8]">
                     No scan history matches your filter.
                   </td>
                 </tr>

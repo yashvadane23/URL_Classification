@@ -140,7 +140,7 @@ export const VendorsPage: React.FC = () => {
       <GlassCard className="p-4">
         <div className="flex flex-col md:flex-row gap-3 items-stretch md:items-center">
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-[#9299A3] absolute left-3.5 top-3" />
+            <Search className="w-4 h-4 text-[#9F96B8] absolute left-3.5 top-3" />
             <input
               type="text"
               value={q}
@@ -156,7 +156,7 @@ export const VendorsPage: React.FC = () => {
               </option>
             ))}
           </select>
-          <label className="inline-flex items-center gap-2 text-xs text-[#C8CDD4] px-2">
+          <label className="inline-flex items-center gap-2 text-xs text-[#C4B5FD] px-2">
             <input type="checkbox" checked={urlCapableOnly} onChange={(e) => setUrlCapableOnly(e.target.checked)} />
             URL Reputation Capable Only
           </label>
@@ -167,7 +167,7 @@ export const VendorsPage: React.FC = () => {
         <GlassCard className="p-4 lg:col-span-2">
           <div className="overflow-x-auto max-h-[600px]">
             <table className="w-full text-xs text-left">
-              <thead className="uppercase text-[#9299A3] border-b border-white/10 sticky top-0 bg-[#1B1E23]">
+              <thead className="uppercase text-[#9F96B8] border-b border-[#8B5CF6]/20 sticky top-0 bg-[#211A35]">
                 <tr>
                   <th className="py-2.5 pr-3">Vendor</th>
                   <th className="py-2.5 pr-3">Group</th>
@@ -184,19 +184,19 @@ export const VendorsPage: React.FC = () => {
                     onClick={() => openVendorDetail(v.id)}
                     className={`hover:bg-white/[0.04] cursor-pointer ${selected?.id === v.id ? 'bg-white/[0.07]' : ''}`}
                   >
-                    <td className="py-2.5 pr-3 font-medium text-[#E5E7EB]">
+                    <td className="py-2.5 pr-3 font-medium text-[#F1EDFF]">
                       <div>{v.name}</div>
-                      <div className="text-[10px] text-[#9299A3]">{v.auth_requirements}</div>
+                      <div className="text-[10px] text-[#9F96B8]">{v.auth_requirements}</div>
                     </td>
-                    <td className="py-2.5 pr-3 text-[#C8CDD4]">{v.vendor_group}</td>
+                    <td className="py-2.5 pr-3 text-[#C4B5FD]">{v.vendor_group}</td>
                     <td className="py-2.5 pr-3">
                       {v.supports_url_reputation ? (
                         <span className="text-[#91B9A0]">Supported</span>
                       ) : (
-                        <span className="text-[#9299A3]">Telemetry / No URL API</span>
+                        <span className="text-[#9F96B8]">Telemetry / No URL API</span>
                       )}
                     </td>
-                    <td className="py-2.5 pr-3 text-[#C8CDD4]">
+                    <td className="py-2.5 pr-3 text-[#C4B5FD]">
                       {v.integration_availability}
                       {v.requires_subscription ? ' (Sub)' : ' (Free)'}
                     </td>
@@ -217,14 +217,14 @@ export const VendorsPage: React.FC = () => {
                         className={`px-2 py-1 rounded-lg border text-[11px] ${
                           v.integration.is_enabled
                             ? 'border-[#91B9A0]/40 text-[#91B9A0]'
-                            : 'border-white/15 text-[#9299A3]'
+                            : 'border-[#8B5CF6]/30 text-[#9F96B8]'
                         }`}
                       >
                         {v.integration.is_enabled ? 'Enabled' : 'Disabled'}
                       </button>
                       <button
                         onClick={() => handleTest(v.id)}
-                        className="px-2 py-1 rounded-lg border border-white/15 text-[#C8CDD4] hover:text-[#E5E7EB]"
+                        className="px-2 py-1 rounded-lg border border-[#8B5CF6]/30 text-[#C4B5FD] hover:text-[#F1EDFF]"
                       >
                         Test
                       </button>
@@ -240,15 +240,15 @@ export const VendorsPage: React.FC = () => {
           {selected ? (
             <div className="space-y-4">
               <div>
-                <div className="text-xs uppercase text-[#9299A3]">{selected.vendor_category}</div>
-                <h3 className="font-editorial text-lg font-semibold text-[#E5E7EB]">{selected.name}</h3>
-                <div className="mt-1 text-xs text-[#C8CDD4]">
+                <div className="text-xs uppercase text-[#9F96B8]">{selected.vendor_category}</div>
+                <h3 className="font-editorial text-lg font-semibold text-[#F1EDFF]">{selected.name}</h3>
+                <div className="mt-1 text-xs text-[#C4B5FD]">
                   Official API: {selected.official_api_available ? 'Yes' : 'No'} • Subscription:{' '}
                   {selected.requires_subscription ? 'Required' : 'Not Required'}
                 </div>
               </div>
 
-              <div className="p-3 rounded-xl bg-white/[0.03] border border-white/10 text-xs space-y-1">
+              <div className="p-3 rounded-xl bg-white/[0.03] border border-[#8B5CF6]/20 text-xs space-y-1">
                 <div>Auth: {selected.auth_requirements}</div>
                 <div>Capabilities: {(selected.supported_capabilities || []).join(', ')}</div>
                 <div>
@@ -266,7 +266,7 @@ export const VendorsPage: React.FC = () => {
               {selected.supports_url_reputation && (
                 <form onSubmit={handleSaveConfig} className="space-y-3">
                   <div>
-                    <label className="block text-xs text-[#9299A3] mb-1">API Key (Encrypted at Rest)</label>
+                    <label className="block text-xs text-[#9F96B8] mb-1">API Key (Encrypted at Rest)</label>
                     <input
                       type="password"
                       value={apiKeyInput}
@@ -276,7 +276,7 @@ export const VendorsPage: React.FC = () => {
                     />
                   </div>
                   <div>
-                    <label className="block text-xs text-[#9299A3] mb-1">API Secret / Password (if required)</label>
+                    <label className="block text-xs text-[#9F96B8] mb-1">API Secret / Password (if required)</label>
                     <input
                       type="password"
                       value={apiSecretInput}
@@ -297,29 +297,29 @@ export const VendorsPage: React.FC = () => {
               )}
 
               {testResult && (
-                <div className="p-3 rounded-xl bg-white/[0.04] border border-white/15 text-xs space-y-1">
-                  <div className="font-semibold text-[#E5E7EB]">
+                <div className="p-3 rounded-xl bg-white/[0.04] border border-[#8B5CF6]/30 text-xs space-y-1">
+                  <div className="font-semibold text-[#F1EDFF]">
                     Live Test Verdict: <VerdictBadge verdict={testResult.verdict} /> ({testResult.response_time_ms} ms)
                   </div>
-                  <div className="text-[#C8CDD4]">{testResult.detection_details}</div>
+                  <div className="text-[#C4B5FD]">{testResult.detection_details}</div>
                 </div>
               )}
 
               <div>
-                <div className="text-xs uppercase text-[#9299A3] mb-1.5">Recent Request Logs</div>
+                <div className="text-xs uppercase text-[#9F96B8] mb-1.5">Recent Request Logs</div>
                 <div className="space-y-1 max-h-40 overflow-y-auto text-[11px]">
                   {(selected.request_logs || []).map((l: any) => (
                     <div key={l.id} className="p-1.5 rounded bg-white/[0.02] border border-white/[0.06] flex justify-between">
-                      <span className="truncate max-w-[150px] text-[#C8CDD4]">{l.target}</span>
+                      <span className="truncate max-w-[150px] text-[#C4B5FD]">{l.target}</span>
                       <span>{l.verdict} ({l.response_time_ms}ms)</span>
                     </div>
                   ))}
-                  {!selected.request_logs?.length && <div className="text-[#9299A3]">No request logs yet.</div>}
+                  {!selected.request_logs?.length && <div className="text-[#9F96B8]">No request logs yet.</div>}
                 </div>
               </div>
             </div>
           ) : (
-            <div className="h-64 flex items-center justify-center text-sm text-[#9299A3] text-center">
+            <div className="h-64 flex items-center justify-center text-sm text-[#9F96B8] text-center">
               Select any vendor from the registry to inspect capabilities, configure encrypted credentials, or run a live connection test.
             </div>
           )}

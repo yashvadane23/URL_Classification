@@ -130,7 +130,7 @@ export const CategoriesPage: React.FC = () => {
       <GlassCard className="p-4">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
           <div className="relative md:col-span-2">
-            <Search className="w-4 h-4 text-[#9299A3] absolute left-3.5 top-3" />
+            <Search className="w-4 h-4 text-[#9F96B8] absolute left-3.5 top-3" />
             <input
               type="text"
               value={q}
@@ -151,7 +151,7 @@ export const CategoriesPage: React.FC = () => {
 
       {/* Custom Rule Builder */}
       <GlassCard className="p-5">
-        <h2 className="font-editorial text-base font-semibold text-[#E5E7EB] mb-3">Custom Classification Rule Builder</h2>
+        <h2 className="font-editorial text-base font-semibold text-[#F1EDFF] mb-3">Custom Classification Rule Builder</h2>
         <form onSubmit={handleCreateRule} className="grid grid-cols-1 md:grid-cols-5 gap-3">
           <input
             type="text"
@@ -189,12 +189,12 @@ export const CategoriesPage: React.FC = () => {
         {rules.length > 0 && (
           <div className="mt-4 flex flex-wrap gap-2">
             {rules.map((r) => (
-              <div key={r.id} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/[0.04] border border-white/12 text-xs">
-                <span className="text-[#E5E7EB] font-medium">{r.rule_name}</span>
-                <span className="text-[#9299A3]">
+              <div key={r.id} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/[0.04] border border-[#8B5CF6]/24 text-xs">
+                <span className="text-[#F1EDFF] font-medium">{r.rule_name}</span>
+                <span className="text-[#9F96B8]">
                   ({r.match_field}: {r.pattern}) → {r.category_name}
                 </span>
-                <button onClick={() => handleDeleteRule(r.id)} className="text-[#9299A3] hover:text-[#C75B65]">
+                <button onClick={() => handleDeleteRule(r.id)} className="text-[#9F96B8] hover:text-[#C75B65]">
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>
               </div>
@@ -205,7 +205,7 @@ export const CategoriesPage: React.FC = () => {
 
       {/* Custom Category Creation (Admin) */}
       <GlassCard className="p-5">
-        <h2 className="font-editorial text-base font-semibold text-[#E5E7EB] mb-3">Register Additional Taxonomy Category</h2>
+        <h2 className="font-editorial text-base font-semibold text-[#F1EDFF] mb-3">Register Additional Taxonomy Category</h2>
         <form onSubmit={handleCreateCategory} className="grid grid-cols-1 md:grid-cols-5 gap-3">
           <input
             type="text"
@@ -249,10 +249,10 @@ export const CategoriesPage: React.FC = () => {
           <GlassCard key={c.id} className="p-4">
             <div className="flex items-start justify-between gap-2">
               <div>
-                <div className="text-[11px] uppercase tracking-wider text-[#9299A3]">
+                <div className="text-[11px] uppercase tracking-wider text-[#9F96B8]">
                   #{c.id} • {c.group_code}. {c.group_name}
                 </div>
-                <h3 className="text-base font-semibold text-[#E5E7EB] mt-0.5">{c.name}</h3>
+                <h3 className="text-base font-semibold text-[#F1EDFF] mt-0.5">{c.name}</h3>
               </div>
               <span
                 className={`text-[11px] px-2 py-0.5 rounded-full border ${
@@ -266,8 +266,8 @@ export const CategoriesPage: React.FC = () => {
                 {c.severity}
               </span>
             </div>
-            <p className="mt-2 text-xs text-[#9299A3] leading-relaxed">{c.description}</p>
-            <div className="mt-3 pt-2 border-t border-white/10 flex items-center justify-between text-[11px] text-[#C8CDD4]">
+            <p className="mt-2 text-xs text-[#9F96B8] leading-relaxed">{c.description}</p>
+            <div className="mt-3 pt-2 border-t border-[#8B5CF6]/20 flex items-center justify-between text-[11px] text-[#C4B5FD]">
               <span>Risk Weight: {c.risk_weight}</span>
               <span>Matched Scans: {c.matched_scans}</span>
             </div>

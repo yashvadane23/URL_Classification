@@ -79,7 +79,7 @@ export const ThreatsPage: React.FC = () => {
       </div>
 
       <GlassCard className="p-5">
-        <h2 className="font-editorial text-base font-semibold text-[#E5E7EB] mb-3">Register Threat Indicator (IOC)</h2>
+        <h2 className="font-editorial text-base font-semibold text-[#F1EDFF] mb-3">Register Threat Indicator (IOC)</h2>
         <form onSubmit={handleAddIOC} className="grid grid-cols-1 md:grid-cols-6 gap-3">
           <input
             type="text"
@@ -133,7 +133,7 @@ export const ThreatsPage: React.FC = () => {
 
         <div className="overflow-x-auto">
           <table className="w-full text-sm text-left">
-            <thead className="text-xs uppercase text-[#9299A3] border-b border-white/10">
+            <thead className="text-xs uppercase text-[#9F96B8] border-b border-[#8B5CF6]/20">
               <tr>
                 <th className="py-2 pr-3">Indicator</th>
                 <th className="py-2 pr-3">Type</th>
@@ -146,13 +146,13 @@ export const ThreatsPage: React.FC = () => {
             <tbody className="divide-y divide-white/[0.06]">
               {iocs.map((ioc) => (
                 <tr key={ioc.id}>
-                  <td className="py-2.5 pr-3 font-mono text-xs text-[#E5E7EB]">{ioc.indicator}</td>
-                  <td className="py-2.5 pr-3 text-xs text-[#C8CDD4] uppercase">{ioc.indicator_type}</td>
+                  <td className="py-2.5 pr-3 font-mono text-xs text-[#F1EDFF]">{ioc.indicator}</td>
+                  <td className="py-2.5 pr-3 text-xs text-[#C4B5FD] uppercase">{ioc.indicator_type}</td>
                   <td className="py-2.5 pr-3 text-xs text-[#C75B65] uppercase">{ioc.threat_type}</td>
-                  <td className="py-2.5 pr-3 text-xs text-[#C8CDD4]">{ioc.severity}</td>
-                  <td className="py-2.5 pr-3 text-xs text-[#9299A3]">{ioc.source}</td>
+                  <td className="py-2.5 pr-3 text-xs text-[#C4B5FD]">{ioc.severity}</td>
+                  <td className="py-2.5 pr-3 text-xs text-[#9F96B8]">{ioc.source}</td>
                   <td className="py-2.5">
-                    <button onClick={() => handleDeleteIOC(ioc.id)} className="text-[#9299A3] hover:text-[#C75B65]">
+                    <button onClick={() => handleDeleteIOC(ioc.id)} className="text-[#9F96B8] hover:text-[#C75B65]">
                       <Trash2 className="w-4 h-4" />
                     </button>
                   </td>

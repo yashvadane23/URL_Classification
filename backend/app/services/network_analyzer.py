@@ -166,7 +166,7 @@ def fetch_url_safely(url: str) -> Dict[str, Any]:
     fetch_error: Optional[str] = None
 
     headers = {
-        "User-Agent": "AegisURL-ThreatIntel/1.0 (+https://security-scanner.local; read-only inspection)",
+        "User-Agent": "THREATCHECK/1.0 (+https://security-scanner.local; read-only inspection)",
         "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
     }
 

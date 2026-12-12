@@ -280,22 +280,22 @@ export const BulkAnalyzerPage: React.FC = () => {
   const renderValidationBar = (val: ValidationSummary | null) => {
     if (!val) return null;
     return (
-      <div className="p-3 rounded-xl bg-white/[0.03] border border-white/12 text-xs space-y-2">
+      <div className="p-3 rounded-xl bg-white/[0.03] border border-[#8B5CF6]/24 text-xs space-y-2">
         <div className="flex flex-wrap items-center gap-4">
-          <span className="text-[#E5E7EB]">
+          <span className="text-[#F1EDFF]">
             Total URLs: <strong>{val.total_submitted}</strong>
           </span>
           <span className="text-[#91B9A0]">
             Valid Unique: <strong>{val.valid_count}</strong>
           </span>
-          <span className={val.invalid_count > 0 ? 'text-[#C75B65]' : 'text-[#9299A3]'}>
+          <span className={val.invalid_count > 0 ? 'text-[#C75B65]' : 'text-[#9F96B8]'}>
             Invalid: <strong>{val.invalid_count}</strong>
           </span>
-          <span className="text-[#C8CDD4]">
+          <span className="text-[#C4B5FD]">
             Duplicates: <strong>{val.duplicate_count}</strong>
           </span>
           {val.empty_lines > 0 && (
-            <span className="text-[#9299A3]">Empty Lines Ignored: {val.empty_lines}</span>
+            <span className="text-[#9F96B8]">Empty Lines Ignored: {val.empty_lines}</span>
           )}
         </div>
         {val.invalid_preview && val.invalid_preview.length > 0 && (
@@ -340,7 +340,7 @@ export const BulkAnalyzerPage: React.FC = () => {
       {/* Submission Cards */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <GlassCard ornate className="p-5">
-          <h2 className="font-editorial text-lg font-semibold text-[#E5E7EB] mb-3">Paste URL Batch</h2>
+          <h2 className="font-editorial text-lg font-semibold text-[#F1EDFF] mb-3">Paste URL Batch</h2>
           <form onSubmit={handleTextSubmit} className="space-y-3">
             <input
               type="text"
@@ -358,7 +358,7 @@ export const BulkAnalyzerPage: React.FC = () => {
             />
             {renderValidationBar(textValidation)}
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <label className="inline-flex items-center gap-2 text-xs text-[#C8CDD4] cursor-pointer">
+              <label className="inline-flex items-center gap-2 text-xs text-[#C4B5FD] cursor-pointer">
                 <input type="checkbox" checked={liveNet} onChange={(e) => setLiveNet(e.target.checked)} />
                 Run Live Network & Vendor Queries
               </label>
@@ -370,12 +370,12 @@ export const BulkAnalyzerPage: React.FC = () => {
         </GlassCard>
 
         <GlassCard className="p-5">
-          <h2 className="font-editorial text-lg font-semibold text-[#E5E7EB] mb-3">Import TXT / CSV / XLSX</h2>
+          <h2 className="font-editorial text-lg font-semibold text-[#F1EDFF] mb-3">Import TXT / CSV / XLSX</h2>
           <form onSubmit={handleFileUpload} className="space-y-3">
-            <label className="flex flex-col items-center justify-center border border-dashed border-[#C8CDD4]/30 rounded-2xl p-7 bg-white/[0.02] hover:bg-white/[0.04] cursor-pointer transition">
-              <UploadCloud className="w-8 h-8 text-[#C8CDD4] mb-2" />
-              <span className="text-sm text-[#E5E7EB]">{file ? file.name : 'Select .txt, .csv, or .xlsx file'}</span>
-              <span className="text-xs text-[#9299A3] mt-1">
+            <label className="flex flex-col items-center justify-center border border-dashed border-[#C4B5FD]/30 rounded-2xl p-7 bg-white/[0.02] hover:bg-white/[0.04] cursor-pointer transition">
+              <UploadCloud className="w-8 h-8 text-[#C4B5FD] mb-2" />
+              <span className="text-sm text-[#F1EDFF]">{file ? file.name : 'Select .txt, .csv, or .xlsx file'}</span>
+              <span className="text-xs text-[#9F96B8] mt-1">
                 Automatically detects URL columns, ignores blank lines, and validates before processing
               </span>
               <input
@@ -400,8 +400,8 @@ export const BulkAnalyzerPage: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-5">
         <GlassCard className="p-5">
           <div className="flex items-center justify-between mb-3">
-            <h3 className="font-editorial text-base font-semibold text-[#E5E7EB]">Processing Queue</h3>
-            <button onClick={loadJobs} className="text-[#9299A3] hover:text-[#E5E7EB]" title="Refresh queue">
+            <h3 className="font-editorial text-base font-semibold text-[#F1EDFF]">Processing Queue</h3>
+            <button onClick={loadJobs} className="text-[#9F96B8] hover:text-[#F1EDFF]" title="Refresh queue">
               <RefreshCw className={`w-4 h-4 ${hasActiveJob ? 'animate-spin' : ''}`} />
             </button>
           </div>
@@ -412,23 +412,23 @@ export const BulkAnalyzerPage: React.FC = () => {
                 onClick={() => handleSelectJob(j.id)}
                 className={`p-3 rounded-xl border cursor-pointer transition ${
                   selectedJobId === j.id
-                    ? 'bg-white/[0.08] border-[#C8CDD4]/40'
-                    : 'bg-white/[0.03] border-white/10 hover:border-white/25'
+                    ? 'bg-white/[0.08] border-[#C4B5FD]/40'
+                    : 'bg-white/[0.03] border-[#8B5CF6]/20 hover:border-white/25'
                 }`}
               >
-                <div className="flex items-center justify-between text-xs font-medium text-[#E5E7EB]">
+                <div className="flex items-center justify-between text-xs font-medium text-[#F1EDFF]">
                   <span className="truncate">#{j.id} {j.title}</span>
-                  <span className="uppercase text-[10px] text-[#C8CDD4]">{j.status}</span>
+                  <span className="uppercase text-[10px] text-[#C4B5FD]">{j.status}</span>
                 </div>
                 <div className="mt-2 h-1.5 rounded-full bg-white/10 overflow-hidden">
                   <div className="h-full bg-[#91B9A0] transition-all" style={{ width: `${j.progress_pct}%` }} />
                 </div>
-                <div className="mt-1.5 text-[11px] text-[#9299A3]">
+                <div className="mt-1.5 text-[11px] text-[#9F96B8]">
                   {j.processed_items}/{j.total_items} • {j.success_count} ok • {j.failure_count} err • {j.duplicate_count} dup
                 </div>
               </div>
             ))}
-            {!jobs.length && <div className="text-sm text-[#9299A3]">No bulk jobs submitted yet.</div>}
+            {!jobs.length && <div className="text-sm text-[#9F96B8]">No bulk jobs submitted yet.</div>}
           </div>
         </GlassCard>
 
@@ -437,12 +437,12 @@ export const BulkAnalyzerPage: React.FC = () => {
             <div className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <h3 className="font-editorial text-lg font-semibold text-[#E5E7EB]">
+                  <h3 className="font-editorial text-lg font-semibold text-[#F1EDFF]">
                     Job #{job.id}: {job.title}
                   </h3>
-                  <div className="text-xs text-[#9299A3]">
-                    Status: <span className="uppercase text-[#E5E7EB]">{job.status}</span> • Progress:{' '}
-                    <span className="text-[#E5E7EB]">{job.progress_pct}%</span> • Source: {job.source_filename || job.source_type}
+                  <div className="text-xs text-[#9F96B8]">
+                    Status: <span className="uppercase text-[#F1EDFF]">{job.status}</span> • Progress:{' '}
+                    <span className="text-[#F1EDFF]">{job.progress_pct}%</span> • Source: {job.source_filename || job.source_type}
                   </div>
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -483,7 +483,7 @@ export const BulkAnalyzerPage: React.FC = () => {
               {/* Search, Filter & Sort Controls */}
               <div className="grid grid-cols-1 md:grid-cols-5 gap-2.5">
                 <div className="relative md:col-span-2">
-                  <Search className="w-4 h-4 text-[#9299A3] absolute left-3 top-2.5" />
+                  <Search className="w-4 h-4 text-[#9F96B8] absolute left-3 top-2.5" />
                   <input
                     type="text"
                     value={itemQuery}
@@ -545,7 +545,7 @@ export const BulkAnalyzerPage: React.FC = () => {
               {/* Detailed Results Table */}
               <div className="overflow-x-auto">
                 <table className="w-full text-xs text-left">
-                  <thead className="uppercase text-[#9299A3] border-b border-white/10">
+                  <thead className="uppercase text-[#9F96B8] border-b border-[#8B5CF6]/20">
                     <tr>
                       <th className="py-2 pr-3">#</th>
                       <th className="py-2 pr-3">URL</th>
@@ -565,27 +565,27 @@ export const BulkAnalyzerPage: React.FC = () => {
                           onClick={() => it.scan_id && navigate(`/analyze?scanId=${it.scan_id}`)}
                           className={it.scan_id ? 'hover:bg-white/[0.04] cursor-pointer transition' : ''}
                         >
-                          <td className="py-2.5 pr-3 text-[#9299A3]">{it.row_number}</td>
-                          <td className="py-2.5 pr-3 text-[#E5E7EB] max-w-[230px] truncate font-medium">
+                          <td className="py-2.5 pr-3 text-[#9F96B8]">{it.row_number}</td>
+                          <td className="py-2.5 pr-3 text-[#F1EDFF] max-w-[230px] truncate font-medium">
                             {it.normalized_url || it.raw_url}
                           </td>
                           <td className="py-2.5 pr-3">
                             {sc ? (
                               <VerdictBadge verdict={sc.verdict_status} />
                             ) : (
-                              <span className="text-[#9299A3]">{it.status}</span>
+                              <span className="text-[#9F96B8]">{it.status}</span>
                             )}
                           </td>
-                          <td className="py-2.5 pr-3 text-[#C8CDD4]">
+                          <td className="py-2.5 pr-3 text-[#C4B5FD]">
                             {sc ? sc.primary_category_name : '-'}
                           </td>
-                          <td className="py-2.5 pr-3 text-[#C8CDD4]">
+                          <td className="py-2.5 pr-3 text-[#C4B5FD]">
                             {sc ? `${sc.risk_score}/100 (${sc.risk_level})` : '-'}
                           </td>
-                          <td className="py-2.5 pr-3 text-[#C8CDD4]">
+                          <td className="py-2.5 pr-3 text-[#C4B5FD]">
                             {sc ? `${sc.confidence_score}%` : '-'}
                           </td>
-                          <td className="py-2.5 text-[#9299A3] max-w-[260px] truncate">
+                          <td className="py-2.5 text-[#9F96B8] max-w-[260px] truncate">
                             {sc?.evidence?.length
                               ? sc.evidence.join(' • ')
                               : it.error_message || (it.status === 'skipped_duplicate' ? 'Duplicate skipped' : '-')}
@@ -595,7 +595,7 @@ export const BulkAnalyzerPage: React.FC = () => {
                     })}
                     {!items.length && (
                       <tr>
-                        <td colSpan={7} className="py-6 text-center text-[#9299A3]">
+                        <td colSpan={7} className="py-6 text-center text-[#9F96B8]">
                           No items match the current filter.
                         </td>
                       </tr>
@@ -605,7 +605,7 @@ export const BulkAnalyzerPage: React.FC = () => {
               </div>
 
               {/* Pagination Footer */}
-              <div className="flex items-center justify-between pt-2 border-t border-white/10 text-xs text-[#9299A3]">
+              <div className="flex items-center justify-between pt-2 border-t border-[#8B5CF6]/20 text-xs text-[#9F96B8]">
                 <span>
                   Showing {items.length} of {totalMatched} matching items (Page {page} of {totalPages})
                 </span>
@@ -630,7 +630,7 @@ export const BulkAnalyzerPage: React.FC = () => {
               </div>
             </div>
           ) : (
-            <div className="h-64 flex items-center justify-center text-sm text-[#9299A3]">
+            <div className="h-64 flex items-center justify-center text-sm text-[#9F96B8]">
               Select a bulk job on the left or submit URLs above to inspect results and export reports.
             </div>
           )}

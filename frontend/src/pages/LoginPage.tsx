@@ -91,8 +91,8 @@ export const LoginPage: React.FC = () => {
           <div className="flex items-center gap-3 mb-2">
             <ArabicOctagonCrest className="w-10 h-10" />
             <div>
-              <h1 className="font-editorial text-2xl font-bold text-[#E5E7EB]">AegisURL</h1>
-              <p className="text-xs uppercase tracking-[0.18em] text-[#9299A3]">
+              <h1 className="font-brand text-2xl font-bold text-[#F1EDFF] tracking-widest">THREATCHECK</h1>
+              <p className="text-xs uppercase tracking-[0.16em] text-[#C4B5FD]/75">
                 Worldwide Threat Intelligence
               </p>
             </div>
@@ -101,12 +101,12 @@ export const LoginPage: React.FC = () => {
           <ArabicArchDivider className="my-4" />
 
           {error && (
-            <div className="mb-4 p-3 rounded-xl bg-[#C75B65]/15 border border-[#C75B65]/40 text-xs text-[#E5E7EB]">
+            <div className="mb-4 p-3 rounded-xl bg-[#C75B65]/15 border border-[#C75B65]/40 text-xs text-[#F1EDFF]">
               {error}
             </div>
           )}
           {notice && (
-            <div className="mb-4 p-3 rounded-xl bg-[#91B9A0]/15 border border-[#91B9A0]/35 text-xs text-[#E5E7EB] break-all">
+            <div className="mb-4 p-3 rounded-xl bg-[#91B9A0]/15 border border-[#91B9A0]/35 text-xs text-[#F1EDFF] break-all">
               {notice}
             </div>
           )}
@@ -114,11 +114,11 @@ export const LoginPage: React.FC = () => {
           <form onSubmit={handleSubmit} className="space-y-4">
             {(mode === 'login' || mode === 'register' || mode === 'reset_req') && (
               <div>
-                <label className="block text-xs uppercase tracking-wider text-[#9299A3] mb-1.5">
+                <label className="block text-xs uppercase tracking-wider text-[#9F96B8] mb-1.5">
                   Email Address
                 </label>
                 <div className="relative">
-                  <Mail className="w-4 h-4 text-[#9299A3] absolute left-3.5 top-3" />
+                  <Mail className="w-4 h-4 text-[#9F96B8] absolute left-3.5 top-3" />
                   <input
                     type="email"
                     required
@@ -134,7 +134,7 @@ export const LoginPage: React.FC = () => {
             {mode === 'register' && (
               <>
                 <div>
-                  <label className="block text-xs uppercase tracking-wider text-[#9299A3] mb-1.5">
+                  <label className="block text-xs uppercase tracking-wider text-[#9F96B8] mb-1.5">
                     Username
                   </label>
                   <input
@@ -147,7 +147,7 @@ export const LoginPage: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs uppercase tracking-wider text-[#9299A3] mb-1.5">
+                  <label className="block text-xs uppercase tracking-wider text-[#9F96B8] mb-1.5">
                     Full Name
                   </label>
                   <input
@@ -163,7 +163,7 @@ export const LoginPage: React.FC = () => {
 
             {(mode === 'verify' || mode === 'reset_confirm') && (
               <div>
-                <label className="block text-xs uppercase tracking-wider text-[#9299A3] mb-1.5">
+                <label className="block text-xs uppercase tracking-wider text-[#9F96B8] mb-1.5">
                   Verification / Reset Token
                 </label>
                 <input
@@ -179,11 +179,11 @@ export const LoginPage: React.FC = () => {
 
             {(mode === 'login' || mode === 'register' || mode === 'reset_confirm') && (
               <div>
-                <label className="block text-xs uppercase tracking-wider text-[#9299A3] mb-1.5">
+                <label className="block text-xs uppercase tracking-wider text-[#9F96B8] mb-1.5">
                   {mode === 'reset_confirm' ? 'New Password' : 'Password'}
                 </label>
                 <div className="relative">
-                  <Lock className="w-4 h-4 text-[#9299A3] absolute left-3.5 top-3" />
+                  <Lock className="w-4 h-4 text-[#9F96B8] absolute left-3.5 top-3" />
                   <input
                     type="password"
                     required
@@ -216,22 +216,22 @@ export const LoginPage: React.FC = () => {
             <button
               type="button"
               onClick={fillAdminDemo}
-              className="mt-3 w-full text-xs text-[#C8CDD4] hover:text-[#E5E7EB] py-2 rounded-xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.07] transition"
+              className="mt-3 w-full text-xs text-[#C4B5FD] hover:text-[#F1EDFF] py-2 rounded-xl border border-[#8B5CF6]/30 bg-[#211A35]/60 hover:bg-[#8B5CF6]/20 hover:border-[#C4B5FD]/50 transition"
             >
               Use Seeded SOC Admin Credentials (admin@aegisurl.io)
             </button>
           )}
 
-          <div className="mt-5 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs text-[#9299A3]">
+          <div className="mt-5 pt-4 border-t border-[#8B5CF6]/25 flex flex-wrap items-center justify-between gap-2 text-xs text-[#C4B5FD]/75">
             {mode !== 'login' ? (
-              <button type="button" onClick={() => setMode('login')} className="hover:text-[#E5E7EB]">
+              <button type="button" onClick={() => setMode('login')} className="hover:text-[#F1EDFF]">
                 Back to Sign In
               </button>
             ) : (
               <button
                 type="button"
                 onClick={() => setMode('register')}
-                className="inline-flex items-center gap-1 hover:text-[#E5E7EB]"
+                className="inline-flex items-center gap-1 hover:text-[#F1EDFF]"
               >
                 <UserPlus className="w-3.5 h-3.5" /> Register Account
               </button>
@@ -239,7 +239,7 @@ export const LoginPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setMode(mode === 'reset_req' ? 'login' : 'reset_req')}
-              className="inline-flex items-center gap-1 hover:text-[#E5E7EB]"
+              className="inline-flex items-center gap-1 hover:text-[#F1EDFF]"
             >
               <KeyRound className="w-3.5 h-3.5" /> Reset Password
             </button>

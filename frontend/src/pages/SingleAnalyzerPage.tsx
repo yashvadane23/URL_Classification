@@ -155,7 +155,7 @@ export const SingleAnalyzerPage: React.FC = () => {
         <form onSubmit={handleAnalyze} className="space-y-3">
           <div className="flex flex-col md:flex-row gap-3">
             <div className="relative flex-1">
-              <Search className="w-4 h-4 text-[#9299A3] absolute left-4 top-3.5" />
+              <Search className="w-4 h-4 text-[#9F96B8] absolute left-4 top-3.5" />
               <input
                 type="text"
                 value={urlInput}
@@ -172,7 +172,7 @@ export const SingleAnalyzerPage: React.FC = () => {
             </SilverButton>
           </div>
 
-          <div className="flex flex-wrap items-center gap-6 text-xs text-[#C8CDD4]">
+          <div className="flex flex-wrap items-center gap-6 text-xs text-[#C4B5FD]">
             <label className="inline-flex items-center gap-2 cursor-pointer">
               <input type="checkbox" checked={useCache} onChange={(e) => setUseCache(e.target.checked)} />
               Use Reputation Cache
@@ -196,18 +196,18 @@ export const SingleAnalyzerPage: React.FC = () => {
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2.5 mb-1.5">
                   <VerdictBadge verdict={scan.verdict_status} />
-                  <span className="text-xs px-2.5 py-0.5 rounded-full bg-white/[0.05] border border-white/10 text-[#C8CDD4]">
+                  <span className="text-xs px-2.5 py-0.5 rounded-full bg-white/[0.05] border border-[#8B5CF6]/20 text-[#C4B5FD]">
                     {scan.risk_level}
                   </span>
-                  <span className="text-xs text-[#9299A3]">
+                  <span className="text-xs text-[#9F96B8]">
                     {scan.cache_hit ? `Cached (${scan.lookup_ms ?? 1} ms)` : `Live Scan (${scan.scan_duration_ms} ms)`}
                   </span>
                 </div>
-                <div className="text-base md:text-lg font-semibold text-[#E5E7EB] break-all">{scan.normalized_url}</div>
-                <div className="text-xs text-[#9299A3] mt-1">
-                  Domain: <span className="text-[#C8CDD4]">{scan.domain_name}</span> • IP:{' '}
-                  <span className="text-[#C8CDD4]">{scan.resolved_ip || 'Unresolved'}</span> • Primary Category:{' '}
-                  <span className="text-[#E5E7EB]">{scan.primary_category?.category_name || 'Unknown'}</span>
+                <div className="text-base md:text-lg font-semibold text-[#F1EDFF] break-all">{scan.normalized_url}</div>
+                <div className="text-xs text-[#9F96B8] mt-1">
+                  Domain: <span className="text-[#C4B5FD]">{scan.domain_name}</span> • IP:{' '}
+                  <span className="text-[#C4B5FD]">{scan.resolved_ip || 'Unresolved'}</span> • Primary Category:{' '}
+                  <span className="text-[#F1EDFF]">{scan.primary_category?.category_name || 'Unknown'}</span>
                 </div>
               </div>
 
@@ -258,8 +258,8 @@ export const SingleAnalyzerPage: React.FC = () => {
                 onClick={() => setActiveTab(t.id as any)}
                 className={`px-4 py-2 rounded-xl text-xs font-medium border transition ${
                   activeTab === t.id
-                    ? 'bg-[#C8CDD4]/20 text-[#E5E7EB] border-[#C8CDD4]/35'
-                    : 'bg-white/[0.03] text-[#9299A3] border-white/10 hover:text-[#E5E7EB]'
+                    ? 'bg-[#C4B5FD]/20 text-[#F1EDFF] border-[#C4B5FD]/35'
+                    : 'bg-white/[0.03] text-[#9F96B8] border-[#8B5CF6]/20 hover:text-[#F1EDFF]'
                 }`}
               >
                 {t.label}
@@ -270,11 +270,11 @@ export const SingleAnalyzerPage: React.FC = () => {
           {activeTab === 'overview' && (
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
               <GlassCard className="p-5">
-                <h3 className="font-editorial text-base font-semibold text-[#E5E7EB] mb-3">Risk Score Justification</h3>
-                <ul className="space-y-2 text-sm text-[#C8CDD4]">
+                <h3 className="font-editorial text-base font-semibold text-[#F1EDFF] mb-3">Risk Score Justification</h3>
+                <ul className="space-y-2 text-sm text-[#C4B5FD]">
                   {(scan.result?.risk_reasons || []).map((r: string, i: number) => (
-                    <li key={i} className="flex items-start gap-2.5 p-2.5 rounded-xl bg-white/[0.03] border border-white/10">
-                      <ShieldAlert className="w-4 h-4 text-[#C8CDD4] shrink-0 mt-0.5" />
+                    <li key={i} className="flex items-start gap-2.5 p-2.5 rounded-xl bg-white/[0.03] border border-[#8B5CF6]/20">
+                      <ShieldAlert className="w-4 h-4 text-[#C4B5FD] shrink-0 mt-0.5" />
                       <span>{r}</span>
                     </li>
                   ))}
@@ -282,34 +282,34 @@ export const SingleAnalyzerPage: React.FC = () => {
               </GlassCard>
 
               <GlassCard className="p-5 space-y-4">
-                <h3 className="font-editorial text-base font-semibold text-[#E5E7EB]">Specialized Detection Signals</h3>
+                <h3 className="font-editorial text-base font-semibold text-[#F1EDFF]">Specialized Detection Signals</h3>
                 <div>
-                  <div className="text-xs uppercase text-[#9299A3] mb-1">Phishing & Brand Indicators</div>
-                  <div className="text-sm text-[#C8CDD4]">
+                  <div className="text-xs uppercase text-[#9F96B8] mb-1">Phishing & Brand Indicators</div>
+                  <div className="text-sm text-[#C4B5FD]">
                     {scan.result?.phishing_indicators?.length
                       ? scan.result.phishing_indicators.join(' • ')
                       : 'None observed'}
                   </div>
                 </div>
                 <div>
-                  <div className="text-xs uppercase text-[#9299A3] mb-1">Malware & IOC Indicators</div>
-                  <div className="text-sm text-[#C8CDD4]">
+                  <div className="text-xs uppercase text-[#9F96B8] mb-1">Malware & IOC Indicators</div>
+                  <div className="text-sm text-[#C4B5FD]">
                     {scan.result?.malware_indicators?.length
                       ? scan.result.malware_indicators.join(' • ')
                       : 'None observed'}
                   </div>
                 </div>
                 <div>
-                  <div className="text-xs uppercase text-[#9299A3] mb-1">Adult / Restricted Content Signals</div>
-                  <div className="text-sm text-[#C8CDD4]">
+                  <div className="text-xs uppercase text-[#9F96B8] mb-1">Adult / Restricted Content Signals</div>
+                  <div className="text-sm text-[#C4B5FD]">
                     {scan.result?.adult_indicators?.length
                       ? scan.result.adult_indicators.join(' • ')
                       : 'None observed'}
                   </div>
                 </div>
                 <div>
-                  <div className="text-xs uppercase text-[#9299A3] mb-1">Fetched Metadata</div>
-                  <div className="text-xs text-[#9299A3]">
+                  <div className="text-xs uppercase text-[#9F96B8] mb-1">Fetched Metadata</div>
+                  <div className="text-xs text-[#9F96B8]">
                     HTTP {scan.result?.http_status ?? 'N/A'} • Title: {scan.result?.page_title || 'Unavailable'}
                   </div>
                 </div>
@@ -319,7 +319,7 @@ export const SingleAnalyzerPage: React.FC = () => {
 
           {activeTab === 'vendors' && (
             <GlassCard className="p-5">
-              <div className="flex flex-wrap items-center justify-between gap-3 mb-4 text-xs text-[#C8CDD4]">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-4 text-xs text-[#C4B5FD]">
                 <div>
                   Checked: <strong>{vs.total_vendors_checked ?? 0}</strong> • Malicious:{' '}
                   <strong className="text-[#C75B65]">{vs.total_malicious ?? 0}</strong> • Suspicious:{' '}
@@ -327,11 +327,11 @@ export const SingleAnalyzerPage: React.FC = () => {
                   <strong className="text-[#91B9A0]">{vs.total_clean ?? 0}</strong> • Unavailable:{' '}
                   <strong>{vs.total_unavailable ?? 0}</strong>
                 </div>
-                <div className="text-[#9299A3]">Unavailable vendors never count as Clean.</div>
+                <div className="text-[#9F96B8]">Unavailable vendors never count as Clean.</div>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-sm text-left">
-                  <thead className="text-xs uppercase text-[#9299A3] border-b border-white/10">
+                  <thead className="text-xs uppercase text-[#9F96B8] border-b border-[#8B5CF6]/20">
                     <tr>
                       <th className="py-2 pr-3">Vendor</th>
                       <th className="py-2 pr-3">Category</th>
@@ -345,13 +345,13 @@ export const SingleAnalyzerPage: React.FC = () => {
                   <tbody className="divide-y divide-white/[0.06]">
                     {(scan.vendor_comparison || []).map((v: any) => (
                       <tr key={v.vendor_id}>
-                        <td className="py-2.5 pr-3 font-medium text-[#E5E7EB]">{v.vendor_name}</td>
-                        <td className="py-2.5 pr-3 text-xs text-[#9299A3]">{v.vendor_category}</td>
+                        <td className="py-2.5 pr-3 font-medium text-[#F1EDFF]">{v.vendor_name}</td>
+                        <td className="py-2.5 pr-3 text-xs text-[#9F96B8]">{v.vendor_category}</td>
                         <td className="py-2.5 pr-3"><VerdictBadge verdict={v.verdict} /></td>
-                        <td className="py-2.5 pr-3 text-[#C8CDD4]">{v.confidence}%</td>
-                        <td className="py-2.5 pr-3 text-xs text-[#C8CDD4] max-w-md">{v.detection_details}</td>
-                        <td className="py-2.5 pr-3 text-xs text-[#9299A3]">{v.response_time_ms} ms</td>
-                        <td className="py-2.5 pr-3 text-xs text-[#9299A3]">{v.integration_status}</td>
+                        <td className="py-2.5 pr-3 text-[#C4B5FD]">{v.confidence}%</td>
+                        <td className="py-2.5 pr-3 text-xs text-[#C4B5FD] max-w-md">{v.detection_details}</td>
+                        <td className="py-2.5 pr-3 text-xs text-[#9F96B8]">{v.response_time_ms} ms</td>
+                        <td className="py-2.5 pr-3 text-xs text-[#9F96B8]">{v.integration_status}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -366,19 +366,19 @@ export const SingleAnalyzerPage: React.FC = () => {
                 <GlassCard key={cls.category_id} className="p-4">
                   <div className="flex items-center justify-between mb-2">
                     <div>
-                      <span className="text-xs text-[#9299A3]">#{cls.category_id} • {cls.group_name}</span>
-                      <h4 className="text-base font-semibold text-[#E5E7EB]">{cls.category_name}</h4>
+                      <span className="text-xs text-[#9F96B8]">#{cls.category_id} • {cls.group_name}</span>
+                      <h4 className="text-base font-semibold text-[#F1EDFF]">{cls.category_name}</h4>
                     </div>
                     <div className="text-right">
-                      <span className="text-xs px-2 py-0.5 rounded-full bg-white/[0.06] border border-white/15">
+                      <span className="text-xs px-2 py-0.5 rounded-full bg-white/[0.06] border border-[#8B5CF6]/30">
                         {cls.is_primary ? 'Primary' : 'Secondary'} • {cls.confidence}%
                       </span>
                     </div>
                   </div>
                   <div className="space-y-1.5 mt-3">
                     {(cls.evidence || []).map((ev: any, idx: number) => (
-                      <div key={idx} className="text-xs p-2 rounded-lg bg-white/[0.03] border border-white/10 text-[#C8CDD4]">
-                        <strong className="text-[#E5E7EB]">[{ev.evidence_type}]</strong> {ev.signal} ({ev.source})
+                      <div key={idx} className="text-xs p-2 rounded-lg bg-white/[0.03] border border-[#8B5CF6]/20 text-[#C4B5FD]">
+                        <strong className="text-[#F1EDFF]">[{ev.evidence_type}]</strong> {ev.signal} ({ev.source})
                       </div>
                     ))}
                   </div>
@@ -390,64 +390,64 @@ export const SingleAnalyzerPage: React.FC = () => {
           {activeTab === 'network' && (
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
               <GlassCard className="p-5 space-y-3 text-sm">
-                <h3 className="font-editorial text-base font-semibold text-[#E5E7EB] flex items-center gap-2">
+                <h3 className="font-editorial text-base font-semibold text-[#F1EDFF] flex items-center gap-2">
                   <Globe className="w-4 h-4" /> Domain & IP Intelligence
                 </h3>
                 <div className="grid grid-cols-2 gap-2 text-xs">
-                  <div className="p-2.5 rounded-xl bg-white/[0.03] border border-white/10">
-                    <div className="text-[#9299A3]">Registrar</div>
-                    <div className="text-[#E5E7EB] mt-0.5">{di.registrar || 'Unavailable'}</div>
+                  <div className="p-2.5 rounded-xl bg-white/[0.03] border border-[#8B5CF6]/20">
+                    <div className="text-[#9F96B8]">Registrar</div>
+                    <div className="text-[#F1EDFF] mt-0.5">{di.registrar || 'Unavailable'}</div>
                   </div>
-                  <div className="p-2.5 rounded-xl bg-white/[0.03] border border-white/10">
-                    <div className="text-[#9299A3]">Domain Age</div>
-                    <div className="text-[#E5E7EB] mt-0.5">{di.domain_age_days != null ? `${di.domain_age_days} days` : 'Unavailable'}</div>
+                  <div className="p-2.5 rounded-xl bg-white/[0.03] border border-[#8B5CF6]/20">
+                    <div className="text-[#9F96B8]">Domain Age</div>
+                    <div className="text-[#F1EDFF] mt-0.5">{di.domain_age_days != null ? `${di.domain_age_days} days` : 'Unavailable'}</div>
                   </div>
-                  <div className="p-2.5 rounded-xl bg-white/[0.03] border border-white/10">
-                    <div className="text-[#9299A3]">ASN / Organization</div>
-                    <div className="text-[#E5E7EB] mt-0.5">{scan.ip_intelligence?.as_org || 'Unavailable'}</div>
+                  <div className="p-2.5 rounded-xl bg-white/[0.03] border border-[#8B5CF6]/20">
+                    <div className="text-[#9F96B8]">ASN / Organization</div>
+                    <div className="text-[#F1EDFF] mt-0.5">{scan.ip_intelligence?.as_org || 'Unavailable'}</div>
                   </div>
-                  <div className="p-2.5 rounded-xl bg-white/[0.03] border border-white/10">
-                    <div className="text-[#9299A3]">Location</div>
-                    <div className="text-[#E5E7EB] mt-0.5">
+                  <div className="p-2.5 rounded-xl bg-white/[0.03] border border-[#8B5CF6]/20">
+                    <div className="text-[#9F96B8]">Location</div>
+                    <div className="text-[#F1EDFF] mt-0.5">
                       {scan.ip_intelligence?.country_code ? `${scan.ip_intelligence.city || ''} ${scan.ip_intelligence.country_code}` : 'Unavailable'}
                     </div>
                   </div>
                 </div>
                 <div>
-                  <div className="text-xs uppercase text-[#9299A3] mb-1.5">DNS Records</div>
+                  <div className="text-xs uppercase text-[#9F96B8] mb-1.5">DNS Records</div>
                   <div className="max-h-44 overflow-y-auto space-y-1 text-xs font-mono">
                     {(di.dns_records || []).map((r: any, idx: number) => (
                       <div key={idx} className="flex justify-between p-1.5 rounded bg-white/[0.02] border border-white/[0.06]">
                         <span className="text-[#91B9A0]">{r.record_type}</span>
-                        <span className="text-[#C8CDD4] truncate ml-2">{r.value}</span>
+                        <span className="text-[#C4B5FD] truncate ml-2">{r.value}</span>
                       </div>
                     ))}
-                    {!di.dns_records?.length && <div className="text-[#9299A3]">No DNS records resolved.</div>}
+                    {!di.dns_records?.length && <div className="text-[#9F96B8]">No DNS records resolved.</div>}
                   </div>
                 </div>
               </GlassCard>
 
               <GlassCard className="p-5 space-y-4 text-sm">
-                <h3 className="font-editorial text-base font-semibold text-[#E5E7EB] flex items-center gap-2">
+                <h3 className="font-editorial text-base font-semibold text-[#F1EDFF] flex items-center gap-2">
                   <Lock className="w-4 h-4" /> SSL/TLS & Redirect Chain
                 </h3>
-                <div className="p-3 rounded-xl bg-white/[0.03] border border-white/10 text-xs space-y-1">
+                <div className="p-3 rounded-xl bg-white/[0.03] border border-[#8B5CF6]/20 text-xs space-y-1">
                   <div>HTTPS Enabled: <strong>{ssl.has_https ? 'Yes' : 'No'}</strong> • Valid: <strong>{ssl.is_valid ? 'Yes' : 'No'}</strong></div>
                   <div>Issuer: {ssl.issuer || 'N/A'}</div>
                   <div>TLS Version: {ssl.tls_version || 'N/A'} • Days Remaining: {ssl.days_remaining ?? 'N/A'}</div>
                   {ssl.error_message && <div className="text-[#C75B65]">{ssl.error_message}</div>}
                 </div>
                 <div>
-                  <div className="text-xs uppercase text-[#9299A3] mb-1.5">Redirect Chain (Final: {scan.result?.final_url})</div>
+                  <div className="text-xs uppercase text-[#9F96B8] mb-1.5">Redirect Chain (Final: {scan.result?.final_url})</div>
                   <div className="space-y-1.5 text-xs">
                     {(scan.result?.redirect_chain || []).map((hop: any, idx: number) => (
-                      <div key={idx} className="p-2 rounded-lg bg-white/[0.03] border border-white/10">
-                        <span className="text-[#C8CDD4] font-semibold">Hop {hop.hop} [{hop.status_code}]</span>{' '}
-                        <span className="text-[#9299A3] break-all">{hop.url}</span>
+                      <div key={idx} className="p-2 rounded-lg bg-white/[0.03] border border-[#8B5CF6]/20">
+                        <span className="text-[#C4B5FD] font-semibold">Hop {hop.hop} [{hop.status_code}]</span>{' '}
+                        <span className="text-[#9F96B8] break-all">{hop.url}</span>
                       </div>
                     ))}
                     {!scan.result?.redirect_chain?.length && (
-                      <div className="text-[#9299A3] text-xs">{scan.result?.fetch_error || 'No HTTP hops recorded.'}</div>
+                      <div className="text-[#9F96B8] text-xs">{scan.result?.fetch_error || 'No HTTP hops recorded.'}</div>
                     )}
                   </div>
                 </div>
