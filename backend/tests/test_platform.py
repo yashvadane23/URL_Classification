@@ -91,6 +91,42 @@ def test_auth_lifecycle_register_verify_login_reset_logout(client: TestClient):
     assert after.status_code == 401
 
 
+def test_simple_no_token_registration_and_password_reset(client: TestClient):
+    reg = client.post(
+        "/api/v1/auth/register",
+        json={
+            "email": "simple_user@aegisurl.io",
+            "username": "simple_user",
+            "full_name": "Simple Analyst",
+            "password": "InitialPass!123",
+        },
+    )
+    assert reg.status_code == 201, reg.text
+    data = reg.json()
+    assert data["access_token"]
+    assert data["user"]["is_verified"] is True
+
+    # Instant authenticated profile call without verifying email token
+    me = client.get("/api/v1/auth/me", headers={"Authorization": f"Bearer {data['access_token']}"})
+    assert me.status_code == 200
+    assert me.json()["username"] == "simple_user"
+
+    # Simple 1-step password reset using email + username
+    reset = client.post(
+        "/api/v1/auth/password-reset/simple",
+        json={
+            "email": "simple_user@aegisurl.io",
+            "username": "simple_user",
+            "new_password": "UpdatedPass!456",
+        },
+    )
+    assert reset.status_code == 200, reset.text
+
+    # Sign in with new password
+    new_headers = _login(client, "simple_user@aegisurl.io", "UpdatedPass!456")
+    assert "Authorization" in new_headers
+
+
 def test_ssrf_protection_blocks_private_and_loopback():
     for bad in [
         "http://127.0.0.1/admin",

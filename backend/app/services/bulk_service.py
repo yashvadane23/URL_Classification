@@ -410,7 +410,7 @@ def process_bulk_job_sync(job_id: int, run_live_network: bool = True, batch_size
 
 
 def dispatch_bulk_job(job_id: int, run_live_network: bool = True) -> str:
-    """Dispatches via Celery when Redis is active and workers are enabled, otherwise runs asynchronously in ThreadPool."""
+    """Dispatches via Celery when Redis is active, inline on Vercel serverless, or local ThreadPool."""
     if cache_manager.redis_connected:
         try:
             from app.services.tasks import celery_app, process_bulk_job_task
@@ -421,6 +421,10 @@ def dispatch_bulk_job(job_id: int, run_live_network: bool = True) -> str:
                 return f"celery:{res.id}"
         except Exception:
             pass
+
+    if settings.is_vercel:
+        process_bulk_job_sync(job_id, run_live_network=run_live_network)
+        return "serverless-inline"
 
     _LOCAL_EXECUTOR.submit(process_bulk_job_sync, job_id, run_live_network)
     return f"local-async:{threading.get_ident()}"

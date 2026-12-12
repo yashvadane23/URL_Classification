@@ -19,6 +19,7 @@ from app.schemas.auth import (
     PasswordResetConfirmRequest,
     PasswordResetRequest,
     RefreshTokenRequest,
+    SimplePasswordResetRequest,
     TokenResponse,
     UserLoginRequest,
     UserProfileResponse,
@@ -70,7 +71,7 @@ def register(payload: UserRegisterRequest, request: Request, db: Session = Depen
         password_hash=hash_password(payload.password),
         role_id=default_role.id,
         is_active=True,
-        is_verified=False,
+        is_verified=True,
     )
     db.add(user)
     db.flush()
@@ -84,6 +85,24 @@ def register(payload: UserRegisterRequest, request: Request, db: Session = Depen
             expires_at=datetime.now(timezone.utc) + timedelta(hours=24),
         )
     )
+
+    ip = get_client_ip(request)
+    ua = request.headers.get("User-Agent", "")[:500]
+    role_name = default_role.name if default_role else "analyst"
+    access_token, access_jti, _ = create_access_token(str(user.id), role_name)
+    refresh_token, refresh_jti, refresh_exp = create_refresh_token(str(user.id), role_name)
+    db.add(
+        UserSession(
+            user_id=user.id,
+            jti=access_jti,
+            refresh_jti=refresh_jti,
+            ip_address=ip,
+            user_agent=ua,
+            expires_at=refresh_exp,
+        )
+    )
+    user.last_login_at = datetime.now(timezone.utc)
+
     record_audit_log(
         db,
         action="user.register",
@@ -91,15 +110,27 @@ def register(payload: UserRegisterRequest, request: Request, db: Session = Depen
         resource_id=str(user.id),
         user_id=user.id,
         actor_email=user.email,
-        ip_address=get_client_ip(request),
+        ip_address=ip,
         details={"username": user.username},
     )
     db.commit()
 
+    loaded_user = (
+        db.query(User)
+        .options(joinedload(User.role).joinedload(Role.role_permissions).joinedload(RolePermission.permission))
+        .filter(User.id == user.id)
+        .first()
+    )
+
     return {
-        "message": "Account registered successfully. Verify email using the issued verification token.",
+        "message": "Account created successfully.",
         "user_id": user.id,
         "email": user.email,
+        "access_token": access_token,
+        "refresh_token": refresh_token,
+        "token_type": "bearer",
+        "expires_in_seconds": settings.ACCESS_TOKEN_EXPIRE_MINUTES * 60,
+        "user": _serialize_user(loaded_user or user).model_dump(),
         "verification_token_preview": raw_verify if settings.APP_ENV == "development" else None,
     }
 
@@ -303,6 +334,33 @@ def request_password_reset(payload: PasswordResetRequest, request: Request, db: 
         "message": "If an account exists for that email, a password reset token has been generated.",
         "reset_token_preview": preview_token,
     }
+
+
+@router.post("/password-reset/simple")
+def simple_password_reset(payload: SimplePasswordResetRequest, request: Request, db: Session = Depends(get_db)):
+    user = (
+        db.query(User)
+        .filter(User.email == payload.email.lower(), User.username == payload.username.strip())
+        .first()
+    )
+    if not user:
+        raise HTTPException(status_code=404, detail="No account matched that email and username")
+    if not user.is_active:
+        raise HTTPException(status_code=403, detail="Account is disabled")
+
+    user.password_hash = hash_password(payload.new_password)
+    db.query(UserSession).filter(UserSession.user_id == user.id).update({"is_revoked": True})
+    record_audit_log(
+        db,
+        action="user.password_reset_simple",
+        resource_type="user",
+        resource_id=str(user.id),
+        user_id=user.id,
+        actor_email=user.email,
+        ip_address=get_client_ip(request),
+    )
+    db.commit()
+    return {"message": "Password updated successfully. You can now sign in."}
 
 
 @router.post("/password-reset/confirm")

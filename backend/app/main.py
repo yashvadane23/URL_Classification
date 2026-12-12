@@ -1,5 +1,6 @@
+import threading
 from contextlib import asynccontextmanager
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.v1 import admin, auth, blocking, bulk, categories, dashboard, reports, scans, threats, vendors
@@ -11,15 +12,29 @@ from app.services.bootstrap_service import bootstrap_system
 
 settings = get_settings()
 
+_db_init_lock = threading.Lock()
+_db_initialized = False
+
+
+def ensure_database_initialized() -> None:
+    global _db_initialized
+    if _db_initialized:
+        return
+    with _db_init_lock:
+        if _db_initialized:
+            return
+        Base.metadata.create_all(bind=engine)
+        db = SessionLocal()
+        try:
+            bootstrap_system(db)
+        finally:
+            db.close()
+        _db_initialized = True
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    Base.metadata.create_all(bind=engine)
-    db = SessionLocal()
-    try:
-        bootstrap_system(db)
-    finally:
-        db.close()
+    ensure_database_initialized()
     yield
 
 
@@ -29,6 +44,12 @@ app = FastAPI(
     description="Enterprise Worldwide URL Threat Intelligence, Reputation Analysis & 150-Category Classification Platform",
     lifespan=lifespan,
 )
+
+
+@app.middleware("http")
+async def _lazy_init_middleware(request: Request, call_next):
+    ensure_database_initialized()
+    return await call_next(request)
 
 app.add_middleware(
     CORSMiddleware,

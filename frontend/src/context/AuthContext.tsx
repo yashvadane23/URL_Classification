@@ -18,6 +18,7 @@ interface AuthContextValue {
   user: UserProfile | null;
   loading: boolean;
   login: (email: string, password: string) => Promise<void>;
+  applySession: (accessToken: string, refreshToken: string, profile: UserProfile) => void;
   logout: () => Promise<void>;
   refreshUser: () => Promise<void>;
   hasPermission: (perm: string) => boolean;
@@ -51,6 +52,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     refreshUser();
   }, [refreshUser]);
 
+  const applySession = useCallback((accessToken: string, refreshToken: string, profile: UserProfile) => {
+    setTokens(accessToken, refreshToken);
+    setUser(profile);
+  }, []);
+
   const login = async (email: string, password: string) => {
     const data = await apiRequest<{
       access_token: string;
@@ -60,8 +66,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       method: 'POST',
       body: JSON.stringify({ email, password }),
     });
-    setTokens(data.access_token, data.refresh_token);
-    setUser(data.user);
+    applySession(data.access_token, data.refresh_token, data.user);
   };
 
   const logout = async () => {
@@ -84,7 +89,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   );
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, logout, refreshUser, hasPermission }}>
+    <AuthContext.Provider value={{ user, loading, login, applySession, logout, refreshUser, hasPermission }}>
       {children}
     </AuthContext.Provider>
   );

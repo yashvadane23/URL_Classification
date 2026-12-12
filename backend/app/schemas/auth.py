@@ -32,6 +32,12 @@ class PasswordResetConfirmRequest(BaseModel):
     new_password: str = Field(..., min_length=8, max_length=128)
 
 
+class SimplePasswordResetRequest(BaseModel):
+    email: EmailStr
+    username: str = Field(..., min_length=3, max_length=64)
+    new_password: str = Field(..., min_length=8, max_length=128)
+
+
 class UserProfileResponse(BaseModel):
     id: int
     email: str

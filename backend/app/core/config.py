@@ -1,7 +1,18 @@
+import os
 from functools import lru_cache
 from pathlib import Path
 from typing import List
+from pydantic import model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+def normalize_database_url(url: str) -> str:
+    raw = (url or "").strip()
+    if raw.startswith("postgres://"):
+        return "postgresql+psycopg://" + raw[len("postgres://"):]
+    if raw.startswith("postgresql://") and "+psycopg" not in raw.split("://", 1)[0]:
+        return "postgresql+psycopg://" + raw[len("postgresql://"):]
+    return raw
 
 
 class Settings(BaseSettings):
@@ -55,13 +66,51 @@ class Settings(BaseSettings):
     SECURITYTRAILS_API_KEY: str = ""
     CRIMINALIP_API_KEY: str = ""
 
+    @model_validator(mode="after")
+    def _configure_runtime_paths_and_db(self) -> "Settings":
+        is_vercel = bool(os.getenv("VERCEL") or os.getenv("VERCEL_ENV"))
+
+        # Pick up managed Vercel/Neon Postgres URLs automatically when DATABASE_URL is still default
+        if self.DATABASE_URL == "sqlite:///./data/aegis_url.db":
+            env_pg = (
+                os.getenv("POSTGRES_URL")
+                or os.getenv("POSTGRES_PRISMA_URL")
+                or os.getenv("NEON_DATABASE_URL")
+                or ""
+            ).strip()
+            if env_pg:
+                self.DATABASE_URL = env_pg
+            elif is_vercel:
+                self.DATABASE_URL = "sqlite:////tmp/aegis_data/aegis_url.db"
+
+        self.DATABASE_URL = normalize_database_url(self.DATABASE_URL)
+
+        if is_vercel:
+            if self.DATA_DIR == "./data":
+                self.DATA_DIR = "/tmp/aegis_data"
+            if self.REPORTS_DIR == "./data/reports":
+                self.REPORTS_DIR = "/tmp/aegis_data/reports"
+
+        return self
+
+    @property
+    def is_vercel(self) -> bool:
+        return bool(os.getenv("VERCEL") or os.getenv("VERCEL_ENV"))
+
     @property
     def cors_origin_list(self) -> List[str]:
         return [origin.strip() for origin in self.CORS_ORIGINS.split(",") if origin.strip()]
 
     def ensure_directories(self) -> None:
-        Path(self.DATA_DIR).mkdir(parents=True, exist_ok=True)
-        Path(self.REPORTS_DIR).mkdir(parents=True, exist_ok=True)
+        try:
+            Path(self.DATA_DIR).mkdir(parents=True, exist_ok=True)
+            Path(self.REPORTS_DIR).mkdir(parents=True, exist_ok=True)
+        except OSError:
+            # Fallback to /tmp if deployed on a read-only filesystem
+            self.DATA_DIR = "/tmp/aegis_data"
+            self.REPORTS_DIR = "/tmp/aegis_data/reports"
+            Path(self.DATA_DIR).mkdir(parents=True, exist_ok=True)
+            Path(self.REPORTS_DIR).mkdir(parents=True, exist_ok=True)
 
 
 @lru_cache()

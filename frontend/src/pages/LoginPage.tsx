@@ -6,20 +6,25 @@ import { apiRequest } from '../lib/api';
 import { ArabicArchDivider, ArabicCornerFiligree, ArabicOctagonCrest } from '../components/ArabicOrnaments';
 import { SilverButton } from '../components/GlassUI';
 
-type Mode = 'login' | 'register' | 'verify' | 'reset_req' | 'reset_confirm';
+type Mode = 'login' | 'register' | 'reset';
 
 export const LoginPage: React.FC = () => {
-  const { login } = useAuth();
+  const { login, applySession } = useAuth();
   const navigate = useNavigate();
   const [mode, setMode] = useState<Mode>('login');
   const [email, setEmail] = useState('');
   const [username, setUsername] = useState('');
   const [fullName, setFullName] = useState('');
   const [password, setPassword] = useState('');
-  const [token, setToken] = useState('');
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [busy, setBusy] = useState(false);
+
+  const switchMode = (nextMode: Mode) => {
+    setError('');
+    setNotice('');
+    setMode(nextMode);
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -35,38 +40,20 @@ export const LoginPage: React.FC = () => {
           method: 'POST',
           body: JSON.stringify({ email, username, full_name: fullName, password }),
         });
-        setNotice(
-          res.verification_token_preview
-            ? `Registered! Verification token: ${res.verification_token_preview}`
-            : 'Account created! Please verify your email.',
-        );
-        if (res.verification_token_preview) setToken(res.verification_token_preview);
-        setMode('verify');
-      } else if (mode === 'verify') {
-        await apiRequest('/auth/verify-email', {
+        if (res.access_token && res.user) {
+          applySession(res.access_token, res.refresh_token || '', res.user);
+          navigate('/');
+        } else {
+          setNotice('Account created! You can now sign in with your email and password.');
+          setMode('login');
+        }
+      } else if (mode === 'reset') {
+        await apiRequest('/auth/password-reset/simple', {
           method: 'POST',
-          body: JSON.stringify({ token }),
+          body: JSON.stringify({ email, username, new_password: password }),
         });
-        setNotice('Email verified successfully. You may now sign in.');
-        setMode('login');
-      } else if (mode === 'reset_req') {
-        const res = await apiRequest('/auth/password-reset/request', {
-          method: 'POST',
-          body: JSON.stringify({ email }),
-        });
-        setNotice(
-          res.reset_token_preview
-            ? `Reset token issued: ${res.reset_token_preview}`
-            : res.message,
-        );
-        if (res.reset_token_preview) setToken(res.reset_token_preview);
-        setMode('reset_confirm');
-      } else if (mode === 'reset_confirm') {
-        await apiRequest('/auth/password-reset/confirm', {
-          method: 'POST',
-          body: JSON.stringify({ token, new_password: password }),
-        });
-        setNotice('Password reset complete. Sign in with your new password.');
+        setPassword('');
+        setNotice('Password updated! Sign in with your new password.');
         setMode('login');
       }
     } catch (err: any) {
@@ -79,7 +66,7 @@ export const LoginPage: React.FC = () => {
   const fillAdminDemo = () => {
     setEmail('admin@aegisurl.io');
     setPassword('Admin@Aegis2026!');
-    setMode('login');
+    switchMode('login');
   };
 
   return (
@@ -112,103 +99,81 @@ export const LoginPage: React.FC = () => {
           )}
 
           <form onSubmit={handleSubmit} className="space-y-4">
-            {(mode === 'login' || mode === 'register' || mode === 'reset_req') && (
-              <div>
-                <label className="block text-xs uppercase tracking-wider text-[#9F96B8] mb-1.5">
-                  Email Address
-                </label>
-                <div className="relative">
-                  <Mail className="w-4 h-4 text-[#9F96B8] absolute left-3.5 top-3" />
-                  <input
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="analyst@aegisurl.io"
-                    className="glass-input w-full rounded-xl pl-10 pr-3.5 py-2.5 text-sm"
-                  />
-                </div>
+            <div>
+              <label className="block text-xs uppercase tracking-wider text-[#9F96B8] mb-1.5">
+                Email Address
+              </label>
+              <div className="relative">
+                <Mail className="w-4 h-4 text-[#9F96B8] absolute left-3.5 top-3" />
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="analyst@aegisurl.io"
+                  className="glass-input w-full rounded-xl pl-10 pr-3.5 py-2.5 text-sm"
+                />
               </div>
-            )}
+            </div>
 
-            {mode === 'register' && (
-              <>
-                <div>
-                  <label className="block text-xs uppercase tracking-wider text-[#9F96B8] mb-1.5">
-                    Username
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={username}
-                    onChange={(e) => setUsername(e.target.value)}
-                    placeholder="sec_analyst"
-                    className="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs uppercase tracking-wider text-[#9F96B8] mb-1.5">
-                    Full Name
-                  </label>
-                  <input
-                    type="text"
-                    value={fullName}
-                    onChange={(e) => setFullName(e.target.value)}
-                    placeholder="Senior Threat Analyst"
-                    className="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm"
-                  />
-                </div>
-              </>
-            )}
-
-            {(mode === 'verify' || mode === 'reset_confirm') && (
+            {(mode === 'register' || mode === 'reset') && (
               <div>
                 <label className="block text-xs uppercase tracking-wider text-[#9F96B8] mb-1.5">
-                  Verification / Reset Token
+                  {mode === 'reset' ? 'Registered Username' : 'Username'}
                 </label>
                 <input
                   type="text"
                   required
-                  value={token}
-                  onChange={(e) => setToken(e.target.value)}
-                  placeholder="Paste issued token"
-                  className="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm font-mono"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  placeholder="sec_analyst"
+                  className="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm"
                 />
               </div>
             )}
 
-            {(mode === 'login' || mode === 'register' || mode === 'reset_confirm') && (
+            {mode === 'register' && (
               <div>
                 <label className="block text-xs uppercase tracking-wider text-[#9F96B8] mb-1.5">
-                  {mode === 'reset_confirm' ? 'New Password' : 'Password'}
+                  Full Name
                 </label>
-                <div className="relative">
-                  <Lock className="w-4 h-4 text-[#9F96B8] absolute left-3.5 top-3" />
-                  <input
-                    type="password"
-                    required
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="••••••••••••"
-                    className="glass-input w-full rounded-xl pl-10 pr-3.5 py-2.5 text-sm"
-                  />
-                </div>
+                <input
+                  type="text"
+                  value={fullName}
+                  onChange={(e) => setFullName(e.target.value)}
+                  placeholder="Senior Threat Analyst"
+                  className="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm"
+                />
               </div>
             )}
+
+            <div>
+              <label className="block text-xs uppercase tracking-wider text-[#9F96B8] mb-1.5">
+                {mode === 'reset' ? 'New Password' : 'Password'}
+              </label>
+              <div className="relative">
+                <Lock className="w-4 h-4 text-[#9F96B8] absolute left-3.5 top-3" />
+                <input
+                  type="password"
+                  required
+                  minLength={mode === 'login' ? 1 : 8}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="••••••••••••"
+                  className="glass-input w-full rounded-xl pl-10 pr-3.5 py-2.5 text-sm"
+                />
+              </div>
+            </div>
 
             <SilverButton type="submit" disabled={busy} className="w-full py-2.5">
               <ShieldCheck className="w-4 h-4" />
               {busy
-                ? 'Authenticating...'
+                ? 'Please wait...'
                 : mode === 'login'
                   ? 'Sign In to Command Center'
                   : mode === 'register'
                     ? 'Create Analyst Account'
-                    : mode === 'verify'
-                      ? 'Verify Email Token'
-                      : mode === 'reset_req'
-                        ? 'Request Password Reset'
-                        : 'Confirm New Password'}
+                    : 'Update Password'}
             </SilverButton>
           </form>
 
@@ -224,13 +189,13 @@ export const LoginPage: React.FC = () => {
 
           <div className="mt-5 pt-4 border-t border-[#8B5CF6]/25 flex flex-wrap items-center justify-between gap-2 text-xs text-[#C4B5FD]/75">
             {mode !== 'login' ? (
-              <button type="button" onClick={() => setMode('login')} className="hover:text-[#F1EDFF]">
+              <button type="button" onClick={() => switchMode('login')} className="hover:text-[#F1EDFF]">
                 Back to Sign In
               </button>
             ) : (
               <button
                 type="button"
-                onClick={() => setMode('register')}
+                onClick={() => switchMode('register')}
                 className="inline-flex items-center gap-1 hover:text-[#F1EDFF]"
               >
                 <UserPlus className="w-3.5 h-3.5" /> Register Account
@@ -238,10 +203,10 @@ export const LoginPage: React.FC = () => {
             )}
             <button
               type="button"
-              onClick={() => setMode(mode === 'reset_req' ? 'login' : 'reset_req')}
+              onClick={() => switchMode(mode === 'reset' ? 'login' : 'reset')}
               className="inline-flex items-center gap-1 hover:text-[#F1EDFF]"
             >
-              <KeyRound className="w-3.5 h-3.5" /> Reset Password
+              <KeyRound className="w-3.5 h-3.5" /> {mode === 'reset' ? 'Sign In Instead' : 'Reset Password'}
             </button>
           </div>
         </div>

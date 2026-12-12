@@ -2,6 +2,7 @@ from contextlib import contextmanager
 from typing import Generator
 from sqlalchemy import create_engine, event, text
 from sqlalchemy.orm import DeclarativeBase, sessionmaker, Session
+from sqlalchemy.pool import NullPool
 from app.core.config import get_settings
 
 settings = get_settings()
@@ -20,6 +21,8 @@ def _build_engine():
     }
     if db_url.startswith("sqlite"):
         connect_args["check_same_thread"] = False
+    elif settings.is_vercel:
+        engine_kwargs["poolclass"] = NullPool
     else:
         engine_kwargs["pool_size"] = 10
         engine_kwargs["max_overflow"] = 20
